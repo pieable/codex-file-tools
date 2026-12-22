@@ -1,0 +1,6 @@
+/target/
+/bin/
+__pycache__/
+*.py[cod]
+*.tmp
+*.local.toml

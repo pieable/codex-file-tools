@@ -1,0 +1,418 @@
+[
+  {
+    "name": "read",
+    "description": "Batch files and 1-based inclusive ranges, e.g. files:['a.md',{path:'b.rs',start:4,end:8}]. Resume each unfinished range with its next object. Use paths only for out:stat or sha256 (offset:next). JSON/JSONL: query:{from:'/items',where:{active:true},select:['id'],group:'team'}. out:data includes path/rev/next. out:ref saves one page for seek.",
+    "annotations": {"readOnlyHint": true, "openWorldHint": false},
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 32768
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "maxLength": 32768
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "column": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "rev": {
+                    "type": "string",
+                    "maxLength": 128
+                  },
+                  "encoding": {
+                    "type": "string",
+                    "enum": [
+                      "gbk",
+                      "gb18030",
+                      "utf-8",
+                      "utf-16le",
+                      "utf-16be"
+                    ]
+                  }
+                },
+                "required": [
+                  "path"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "query": {
+          "type": "object",
+          "description": "Use with file paths. Returns matched and optional rows, groups, next. Multiple files give items in order. Fields use a top-level key or JSON Pointer, e.g. /event/kind.",
+          "properties": {
+            "format": {"type":"string","enum":["json","jsonl"],"description":"Defaults to jsonl for .jsonl or .ndjson, otherwise json."},
+            "from": {"type":"string","description":"Array or object inside a JSON document. Defaults to the root."},
+            "entries": {"type":"boolean","description":"Treat a JSON object as key/value rows. To list keys use entries:true,select:['key']. Filter or project nested values with '/value/field'."},
+            "where": {
+              "description":"Match every field exactly. Missing differs from null. An array of filters returns independent cases in order, scanning the file once.",
+              "oneOf":[
+                {"type":"object","additionalProperties":{"type":["string","number","boolean","null"]}},
+                {"type":"array","minItems":1,"items":{"type":"object","additionalProperties":{"type":["string","number","boolean","null"]}}}
+              ]
+            },
+            "select": {"type":"array","items":{"type":"string"},"minItems":1,"description":"Fields to return, or [''] for full records. Omit to count only."},
+            "group": {"type":"string","description":"Count all matches by a scalar field, including missing values."},
+            "limit": {"type":"integer","minimum":1,"description":"With select, up to this many rows per result (default 20). All results share a byte budget."},
+            "offset": {"type":"integer","minimum":0,"description":"With select, skip matching rows. Resume a file and case with its own next. Counts stay complete."}
+          },
+          "additionalProperties": false
+        },
+        "numbers": {
+          "type": "boolean"
+        },
+        "budget": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Target characters for files or UTF-8 bytes for ref. Defaults to 4 KiB per long line. Set budget to read more. Replies stay within 11.5 KiB."
+        },
+        "out": {
+          "type": "string",
+          "enum": ["data", "ref", "stat", "sha256"]
+        },
+        "stash": {
+          "type": "string",
+          "maxLength": 1048576,
+          "description": "Raw text to cache, up to 1 MiB. Use alone."
+        },
+        "ref": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "For stat or sha256, next index in the original files array. For ref, UTF-8 byte offset."
+        },
+        "seek": {
+          "type": "string",
+          "minLength": 1,
+          "description": "With ref, read from the first case-sensitive literal match at or after offset."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "find",
+    "description": "List a directory or search by glob. Newest files: {type:'file',sort:'modified',limit:5}. Use queries for multiple listings, group_by:'parent' + limit_per_group for each folder. out:stat metadata, names relative paths, summary count/bytes, data paths, ref snapshot. Or then_read:N lines per file.",
+    "annotations": {"readOnlyHint": true, "openWorldHint": false},
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 32768
+        },
+        "pattern": {
+          "type": "string",
+          "description": "Glob. Searches recursively for files unless depth or type overrides it. Use * for the whole tree.",
+          "maxLength": 8192
+        },
+        "type": {
+          "type": "string",
+          "enum": ["file", "dir", "any"]
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum level. Direct children are 1. Without a glob, defaults to the first requested level."
+        },
+        "min_depth": {"type": "integer", "minimum": 1},
+        "exclude": {"type": "string", "description": "Glob to omit paths or directory trees."},
+        "name_regex": {"type": "string", "description": "Regex on the name only. Case-insensitive on Windows."},
+        "min_bytes": {"type": "integer", "minimum": 0},
+        "max_bytes": {"type": "integer", "minimum": 0},
+        "since_ms": {"type": "integer", "description": "Modified at or after this Unix time in milliseconds."},
+        "until_ms": {"type": "integer", "description": "Modified before this Unix time in milliseconds."},
+        "sort": {
+          "type": "string",
+          "enum": ["modified", "size", "name", "path"],
+          "description": "Sort before paging. Modified and size default to descending."
+        },
+        "order": {"type": "string", "enum": ["asc", "desc"]},
+        "group_by": {
+          "type": "string",
+          "enum": ["parent", "extension"],
+          "description": "Groups with counts, file bytes and optional items. Parent groups show names."
+        },
+        "limit_per_group": {"type": "integer", "minimum": 1},
+        "hidden": {
+          "oneOf": [{"type":"boolean"},{"type":"string","enum":["windows"]}],
+          "description": "true includes hidden items. 'windows' keeps dot names and omits items with the Windows hidden attribute. .git is skipped."
+        },
+        "no_ignore": {
+          "type": "boolean"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "out": {
+          "type": "string",
+          "enum": ["data", "ref", "stat", "summary", "names"]
+        },
+        "queries": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Batch in input order. Share path, hidden and no_ignore at the top. Check each result for error or next and the batch for next_query.",
+          "items": {"type": "object", "additionalProperties": false}
+        },
+        "then_read": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "grep",
+    "description": "Search lines by regex or literal. Use path or paths for multiple files/directories. max_per_file caps matching lines per file. limit applies to the whole page. In count mode at_limit or >= means a lower bound. out:data locations, ref snapshot, or then_read:N lines per hit. Check warnings and skipped_binary.",
+    "annotations": {"readOnlyHint": true, "openWorldHint": false},
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 32768
+        },
+        "paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "maxLength": 32768}
+        },
+        "max_per_file": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pattern": {
+          "type": "string",
+          "maxLength": 8192
+        },
+        "glob": {
+          "type": "string",
+          "maxLength": 8192
+        },
+        "literal": {
+          "type": "boolean"
+        },
+        "ignore_case": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "grouped",
+            "lines",
+            "files",
+            "count"
+          ]
+        },
+        "context": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "no_ignore": {
+          "type": "boolean"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "encoding": {
+          "type": "string",
+          "enum": [
+            "gbk",
+            "gb18030",
+            "utf-8",
+            "utf-16le",
+            "utf-16be"
+          ]
+        },
+        "out": {
+          "type": "string",
+          "enum": ["data", "ref"]
+        },
+        "then_read": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "not": {"required": ["path", "paths"]},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git",
+    "description": "Read local Git in one call, e.g. {status:true,diff:'both',log:3}. Defaults to short status and branch. diff gives line counts, log gives recent subjects. path sets the working directory for literal paths filters. Results use repository-relative names. Resume with offset:next. Only submodule commit changes are checked.",
+    "annotations": {"readOnlyHint": true, "openWorldHint": false},
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string", "maxLength": 32768},
+        "status": {"type": "boolean"},
+        "diff": {"type": "string", "enum": ["worktree", "staged", "both"]},
+        "log": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+        "paths": {"type": "array", "minItems": 1, "items": {"type": "string", "maxLength": 32768}},
+        "offset": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "edit",
+    "description": "Use path + old/new or edits:[[old,new,count?]]. Across files use files:[[path,old,new,count?]]. Count defaults to 1. In rows use 'before' or 'after' instead to insert at unique old. Commits per path, stops on error. out:data receipt or then_read:N lines from each first change.",
+    "annotations": {"readOnlyHint": false, "openWorldHint": false},
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 32768
+        },
+        "old": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16777216
+        },
+        "new": {
+          "type": "string",
+          "maxLength": 16777216
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 4,
+            "items": {"type": ["string", "integer"]}
+          }
+        },
+        "edits": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {"type": ["string", "integer"]}
+          }
+        },
+        "rev": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "encoding": {
+          "type": "string",
+          "enum": [
+            "gbk",
+            "gb18030",
+            "utf-8",
+            "utf-16le",
+            "utf-16be"
+          ]
+        },
+        "dry_run": {
+          "type": "boolean"
+        },
+        "out": {
+          "type": "string",
+          "enum": ["data"]
+        },
+        "then_read": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "write",
+    "description": "Create UTF-8 with directories or overwrite with rev. out:data receipt or then_read:N lines.",
+    "annotations": {"readOnlyHint": false, "openWorldHint": false},
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 32768
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 16777216
+        },
+        "rev": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "encoding": {
+          "type": "string",
+          "enum": [
+            "gbk",
+            "gb18030",
+            "utf-8",
+            "utf-16le",
+            "utf-16be"
+          ]
+        },
+        "out": {
+          "type": "string",
+          "enum": ["data"]
+        },
+        "then_read": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "path",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
