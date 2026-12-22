@@ -201,7 +201,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("server", type=Path)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="grep-qa-", dir=Path.cwd()) as tmp:
+    with tempfile.TemporaryDirectory(prefix="grep-qa-") as tmp:
         exercise(str(args.server.resolve(strict=True)), Path(tmp))
     print("grep QA passed")
 
