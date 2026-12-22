@@ -5,6 +5,9 @@ use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+#[path = "path_rank.rs"]
+mod path_rank;
+
 fn parse_hidden(value: Option<Value>) -> Result<Hidden, String> {
     match value {
         None => Ok(Hidden::Default),
@@ -25,6 +28,7 @@ fn parse_hidden(value: Option<Value>) -> Result<Hidden, String> {
 struct Query {
     path: Option<String>,
     pattern: Option<String>,
+    fuzzy: Option<String>,
     #[serde(rename = "type")]
     kind: Option<String>,
     depth: Option<usize>,
@@ -62,6 +66,7 @@ enum Sort {
     Size,
     Modified,
     Walk,
+    Relevance,
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Type {
@@ -77,6 +82,7 @@ enum Group {
 struct Spec {
     base: PathBuf,
     pattern: Option<Matcher>,
+    fuzzy: Option<path_rank::Query>,
     exclude: Option<Matcher>,
     name_regex: Option<regex::Regex>,
     min_bytes: Option<u64>,
@@ -103,6 +109,7 @@ impl Spec {
     fn new(q: Query, base: PathBuf, hidden: Hidden, no_ignore: bool) -> Result<Self, String> {
         validate_page(q.limit)?;
         let pattern = q.pattern.as_deref().map(Matcher::new).transpose()?;
+        let fuzzy = q.fuzzy.as_deref().map(path_rank::Query::new).transpose()?;
         let exclude = q.exclude.as_deref().map(Matcher::new).transpose()?;
         let name_regex = q
             .name_regex
@@ -122,6 +129,7 @@ impl Spec {
             return Err("since_ms must precede until_ms".into());
         }
         let sort = match q.sort.as_deref() {
+            None if fuzzy.is_some() => Sort::Relevance,
             None if q.order.is_some() => Sort::Path,
             None => Sort::Walk,
             Some("path") => Sort::Path,
@@ -164,7 +172,7 @@ impl Spec {
         }
         let kind = match q.kind.as_deref() {
             None if sort == Sort::Size
-                || summary
+                || (summary && fuzzy.is_none())
                 || pattern.is_some()
                 || q.min_bytes.is_some()
                 || q.max_bytes.is_some() =>
@@ -185,7 +193,7 @@ impl Spec {
         }
         let min = q.min_depth.unwrap_or(1);
         let depth = q.depth.or_else(|| {
-            if pattern.is_none() {
+            if pattern.is_none() && fuzzy.is_none() {
                 Some(min.max(1))
             } else {
                 None
@@ -196,10 +204,11 @@ impl Spec {
                 "depth and min_depth must be positive and min_depth must not exceed depth".into(),
             );
         }
-        let shallow = pattern.is_none() && depth == Some(1);
+        let shallow = pattern.is_none() && fuzzy.is_none() && depth == Some(1);
         Ok(Self {
             base,
             pattern,
+            fuzzy,
             exclude,
             name_regex,
             min_bytes: q.min_bytes,
@@ -310,6 +319,7 @@ enum Key {
     Text(String),
     Size(u64),
     Time(SystemTime),
+    Relevance(path_rank::Rank),
 }
 struct Row {
     path: PathBuf,
@@ -391,6 +401,7 @@ impl Acc {
         m: &Metadata,
         label: &str,
         parent: Option<&str>,
+        rank: Option<path_rank::Rank>,
     ) -> Result<(), String> {
         let key = match s.group {
             Some(Group::Parent) => parent.expect("parent group label").to_owned(),
@@ -431,6 +442,7 @@ impl Acc {
         }
         let label = label.to_owned();
         let sort_key = match s.sort {
+            Sort::Relevance => Key::Relevance(rank.expect("relevance requires a fuzzy match")),
             Sort::Walk => Key::Walk(n),
             Sort::Path => Key::Text(label.clone()),
             Sort::Name => Key::Text(
@@ -681,9 +693,18 @@ fn dispatch(
                             if done[i].get() {
                                 return None;
                             }
-                            let matches = specs[i].wants(p, dir, d);
+                            let matches = if specs[i].wants(p, dir, d) {
+                                match &specs[i].fuzzy {
+                                    Some(query) => query
+                                        .rank(p.strip_prefix(&specs[i].base).unwrap_or(p))
+                                        .map(Some),
+                                    None => Some(None),
+                                }
+                            } else {
+                                None
+                            };
                             let parent = specs[i].parent_wanted(p, dir, d);
-                            (matches || parent).then_some((i, matches, parent))
+                            (matches.is_some() || parent).then_some((i, matches, parent))
                         })
                         .collect();
                     (!selected.is_empty()).then_some(selected)
@@ -699,9 +720,11 @@ fn dispatch(
                         if parent {
                             acc[i].bucket(s, label.clone());
                         }
-                        if matches && s.matches_metadata(p, m)? {
+                        if let Some(rank) = matches
+                            && s.matches_metadata(p, m)?
+                        {
                             let before = acc[i].count;
-                            acc[i].add(s, p, m, &label, parent_label.as_deref())?;
+                            acc[i].add(s, p, m, &label, parent_label.as_deref(), rank)?;
                             if s.sort == Sort::Walk && s.group.is_none() && !s.summary {
                                 if before >= s.offset as u64 {
                                     let value = plain_value(s, p, m, &label)?;
@@ -891,6 +914,7 @@ pub fn complex(args: &Value) -> bool {
 pub fn advanced(args: &Value) -> bool {
     args.get("hidden").is_some_and(Value::is_string)
         || [
+            "fuzzy",
             "type",
             "depth",
             "min_depth",
@@ -1275,7 +1299,7 @@ mod tests {
         for i in 0..6500 {
             let path = root.base.join(format!("{i:04}"));
             let label = root.label(&path);
-            acc.add(&spec, &path, &meta, &label, None).unwrap();
+            acc.add(&spec, &path, &meta, &label, None, None).unwrap();
         }
         let bucket = acc.all.remove("").unwrap();
         assert_eq!(bucket.rows.len(), 6500);
@@ -1302,7 +1326,8 @@ mod tests {
             let parent = format!("{i:04}");
             let path = root.base.join(&parent).join("file");
             let label = root.label(&path);
-            acc.add(&spec, &path, &meta, &label, Some(&parent)).unwrap();
+            acc.add(&spec, &path, &meta, &label, Some(&parent), None)
+                .unwrap();
         }
         assert_eq!(acc.count, 1000);
         assert_eq!(acc.all.len(), 3);

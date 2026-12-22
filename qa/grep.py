@@ -97,6 +97,74 @@ def exercise(binary, root):
         assert ref["ref"] and ref["bytes"] > 0, ref
         missing = grep(paths=["tree/a"], pattern="NOT_PRESENT", then_read=1)
         assert missing["read_skipped"] and not missing.get("read"), missing
+        source = root / "symbols.txt"
+        source.write_text(
+            '# def Target():\n'
+            '"fn Target()"\n'
+            'call(Target)\n'
+            'pub async fn Target() {}\n'
+            'def TargetExtra(): pass\n'
+            'class Café: pass\n'
+            'export const $value = 1;\n'
+            'func (r *Receiver) Target() {}\n'
+            'let x = "Target";\n'
+            'a.b [x] a+b\n',
+            encoding="utf-8",
+        )
+        union = grep(path="symbols.txt", pattern=["a.b", "[x]", "a+b"], out="data")
+        assert [(i["line"], i["column"]) for i in union["items"]] == [(10, 1)], union
+        long_names = ["a" * 5000 + "b", "c" * 5000 + "d"]
+        (root / "long-names.txt").write_text("\n".join(long_names), encoding="utf-8")
+        long_union = grep(path="long-names.txt", pattern=long_names, out="data")
+        assert [i["line"] for i in long_union["items"]] == [1, 2], long_union
+        defs = grep(path="symbols.txt", pattern=["Target", "café", "$value"],
+                    definitions=True, ignore_case=True, out="data")
+        assert [(i["line"], i["column"]) for i in defs["items"]] == [
+            (4, 14), (6, 7), (7, 14), (8, 20)
+        ], defs
+        assert not grep(path="symbols.txt", pattern="Absent", definitions=True, out="data")["items"]
+        ctx = grep(path="symbols.txt", pattern="Target", definitions=True,
+                   context=[0, 2], max_per_file=1, out="data")
+        assert [i["line"] for i in ctx["items"]] == [4, 5, 6], ctx
+        assert [i["line"] for i in ctx["items"] if i.get("context")] == [5, 6], ctx
+        ctx = grep(path="symbols.txt", pattern="Target", definitions=True,
+                   context=[2, 0], offset=1, limit=2, out="data")
+        assert [i["line"] for i in ctx["items"]] == [3, 4] and ctx["next"] is not None, ctx
+        (root / "mutable.txt").write_text(
+            "let mut prior = 1;\n"
+            "static mut COUNT: usize = 0;\n"
+            "pub static mut SHARED: usize = 0;\n"
+            "let mut café = 2;\n"
+            "let mut = 3;\n"
+            "let ordinary = mut;\n"
+            "pub const fn calculate() {}\n"
+            "export const value = 4;\n"
+            "fn r#type() {}\n"
+            "let mut priority = 0;\n",
+            encoding="utf-8",
+        )
+        mutable = grep(path="mutable.txt", pattern=["prior", "COUNT", "SHARED", "café"],
+                       definitions=True, out="data")
+        assert [(i["line"], i["column"]) for i in mutable["items"]] == [
+            (1, 9), (2, 12), (3, 16), (4, 9)
+        ], mutable
+        mut_name = grep(path="mutable.txt", pattern="mut", definitions=True, out="data")
+        assert [(i["line"], i["column"]) for i in mut_name["items"]] == [(5, 5)], mut_name
+        names = grep(path="mutable.txt", pattern=["calculate", "value", "type", "prior"],
+                     definitions=True, out="data")
+        assert [(i["line"], i["column"]) for i in names["items"]] == [
+            (1, 9), (7, 14), (8, 14), (9, 6)
+        ], names
+        keywords = grep(path="mutable.txt", pattern=["fn", "const", "prior"],
+                        definitions=True, out="data", ignore_case=True)
+        assert [(i["line"], i["column"]) for i in keywords["items"]] == [(1, 9)], keywords
+        for bad in [
+            dict(pattern=[]), dict(pattern=[""]), dict(pattern=["ok", 1]),
+            dict(pattern=["ok"], literal=False), dict(pattern="Target", definitions=True, literal=False),
+            dict(pattern="a.b", definitions=True), dict(pattern="Target", context=[1]),
+            dict(pattern="Target", context=[-1, 2]),
+        ]:
+            c.call("grep", dict(path="symbols.txt", **bad), error=True)
         for name, content in {
             "pages/a/01.txt": "no\n",
             "pages/a/02.txt": "findme\n" * 170,

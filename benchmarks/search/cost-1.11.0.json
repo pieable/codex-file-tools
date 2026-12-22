@@ -1,0 +1,2832 @@
+{
+  "schema": 1,
+  "rounds": 11,
+  "cold_rounds": 7,
+  "binaries": {
+    "files": {
+      "version": "codex-files 1.11.0",
+      "sha256": "8a7c2acae8295a648e7b996b3af72a125cb1d8caf60bcb7bd587707a55d91d1f"
+    },
+    "fff": {
+      "version": "fff-mcp 0.12.1 (a0ad633f6a2657752dab89b4819249a3115faaf6)",
+      "sha256": "e59f1778e0e7efc2acf237c97fcdcc12dd8757c44052c1cf9bfa28ad53745657"
+    },
+    "rg": {
+      "version": "ripgrep 16.0.0 (rev 669cb4c755)",
+      "sha256": "a140ac0ec5346e6aa59e13bdb09f001237632bafcede54c13b885e08efcecf64"
+    }
+  },
+  "notes": "Fresh process, OS file cache not cleared. Timings include validation. Memory and CPU are Windows process counters, snapshots only.",
+  "sizes": {
+    "100": {
+      "cold": {
+        "files": [
+          {
+            "request_bytes": 191,
+            "response_bytes": 240,
+            "text_bytes": 161,
+            "matches": 2,
+            "ms": 43.26000000583008,
+            "after": {
+              "private_bytes": 1437696,
+              "working_set_bytes": 7192576,
+              "cpu_user_seconds": 0.0,
+              "cpu_kernel_seconds": 0.015625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 20.636500004911795
+            }
+          },
+          {
+            "request_bytes": 191,
+            "response_bytes": 240,
+            "text_bytes": 161,
+            "matches": 2,
+            "ms": 48.9757000177633,
+            "after": {
+              "private_bytes": 1376256,
+              "working_set_bytes": 7147520,
+              "cpu_user_seconds": 0.03125,
+              "cpu_kernel_seconds": 0.015625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 6.843400013167411
+            }
+          },
+          {
+            "request_bytes": 191,
+            "response_bytes": 240,
+            "text_bytes": 161,
+            "matches": 2,
+            "ms": 51.46330001298338,
+            "after": {
+              "private_bytes": 1376256,
+              "working_set_bytes": 7155712,
+              "cpu_user_seconds": 0.015625,
+              "cpu_kernel_seconds": 0.015625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 7.137699984014034
+            }
+          },
+          {
+            "request_bytes": 191,
+            "response_bytes": 240,
+            "text_bytes": 161,
+            "matches": 2,
+            "ms": 45.684700016863644,
+            "after": {
+              "private_bytes": 1363968,
+              "working_set_bytes": 7143424,
+              "cpu_user_seconds": 0.0,
+              "cpu_kernel_seconds": 0.015625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 6.478299997979775
+            }
+          },
+          {
+            "request_bytes": 191,
+            "response_bytes": 240,
+            "text_bytes": 161,
+            "matches": 2,
+            "ms": 48.71659999480471,
+            "after": {
+              "private_bytes": 1351680,
+              "working_set_bytes": 7118848,
+              "cpu_user_seconds": 0.015625,
+              "cpu_kernel_seconds": 0.0
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 6.611299992073327
+            }
+          },
+          {
+            "request_bytes": 191,
+            "response_bytes": 240,
+            "text_bytes": 161,
+            "matches": 2,
+            "ms": 54.94509998243302,
+            "after": {
+              "private_bytes": 1425408,
+              "working_set_bytes": 7180288,
+              "cpu_user_seconds": 0.03125,
+              "cpu_kernel_seconds": 0.03125
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 6.525200005853549
+            }
+          },
+          {
+            "request_bytes": 191,
+            "response_bytes": 240,
+            "text_bytes": 161,
+            "matches": 2,
+            "ms": 56.930000020656735,
+            "after": {
+              "private_bytes": 1294336,
+              "working_set_bytes": 7098368,
+              "cpu_user_seconds": 0.015625,
+              "cpu_kernel_seconds": 0.015625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 6.8888999812770635
+            }
+          }
+        ],
+        "fff": [
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 134.85070000751875,
+            "after": {
+              "private_bytes": 83746816,
+              "working_set_bytes": 31457280,
+              "cpu_user_seconds": 0.046875,
+              "cpu_kernel_seconds": 0.03125
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 7.546600012574345
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 140.74669999536127,
+            "after": {
+              "private_bytes": 81604608,
+              "working_set_bytes": 31215616,
+              "cpu_user_seconds": 0.09375,
+              "cpu_kernel_seconds": 0.015625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 7.756000006338581
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 141.6754999954719,
+            "after": {
+              "private_bytes": 82857984,
+              "working_set_bytes": 31326208,
+              "cpu_user_seconds": 0.046875,
+              "cpu_kernel_seconds": 0.109375
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 8.409199974266812
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 144.0600999922026,
+            "after": {
+              "private_bytes": 83443712,
+              "working_set_bytes": 31494144,
+              "cpu_user_seconds": 0.09375,
+              "cpu_kernel_seconds": 0.078125
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 7.2653999959584326
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 150.02659999299794,
+            "after": {
+              "private_bytes": 83484672,
+              "working_set_bytes": 31522816,
+              "cpu_user_seconds": 0.0625,
+              "cpu_kernel_seconds": 0.09375
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 7.695699983742088
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 165.27029999997467,
+            "after": {
+              "private_bytes": 82849792,
+              "working_set_bytes": 31383552,
+              "cpu_user_seconds": 0.0625,
+              "cpu_kernel_seconds": 0.0625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 7.886900013545528
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 169.41490001045167,
+            "after": {
+              "private_bytes": 81399808,
+              "working_set_bytes": 31182848,
+              "cpu_user_seconds": 0.078125,
+              "cpu_kernel_seconds": 0.0625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 8.640500018373132
+            }
+          }
+        ],
+        "fff-no-content": [
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 137.5525000039488,
+            "after": {
+              "private_bytes": 101543936,
+              "working_set_bytes": 32768000,
+              "cpu_user_seconds": 0.0,
+              "cpu_kernel_seconds": 0.03125
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 8.07030001305975
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 150.44229998602532,
+            "after": {
+              "private_bytes": 100884480,
+              "working_set_bytes": 32604160,
+              "cpu_user_seconds": 0.046875,
+              "cpu_kernel_seconds": 0.015625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 23.00190000096336
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 154.63470001122914,
+            "after": {
+              "private_bytes": 101642240,
+              "working_set_bytes": 32829440,
+              "cpu_user_seconds": 0.0625,
+              "cpu_kernel_seconds": 0.046875
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 8.374699973501265
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 172.04260002472438,
+            "after": {
+              "private_bytes": 101105664,
+              "working_set_bytes": 32714752,
+              "cpu_user_seconds": 0.03125,
+              "cpu_kernel_seconds": 0.046875
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 7.974799984367564
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 149.61069999844767,
+            "after": {
+              "private_bytes": 101314560,
+              "working_set_bytes": 32813056,
+              "cpu_user_seconds": 0.09375,
+              "cpu_kernel_seconds": 0.234375
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 7.675800006836653
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 156.00620000623167,
+            "after": {
+              "private_bytes": 100880384,
+              "working_set_bytes": 32727040,
+              "cpu_user_seconds": 0.109375,
+              "cpu_kernel_seconds": 0.171875
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 8.186999999452382
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 260,
+            "text_bytes": 163,
+            "matches": 2,
+            "ms": 150.8138999924995,
+            "after": {
+              "private_bytes": 100626432,
+              "working_set_bytes": 32649216,
+              "cpu_user_seconds": 0.015625,
+              "cpu_kernel_seconds": 0.0625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 9.520999999949709
+            }
+          }
+        ]
+      },
+      "warm": {
+        "files": {
+          "rare": [
+            {
+              "request_bytes": 191,
+              "response_bytes": 240,
+              "text_bytes": 161,
+              "matches": 2,
+              "ms": 14.712500007590279
+            },
+            {
+              "request_bytes": 191,
+              "response_bytes": 240,
+              "text_bytes": 161,
+              "matches": 2,
+              "ms": 22.155099984956905
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 241,
+              "text_bytes": 161,
+              "matches": 2,
+              "ms": 61.46709999302402
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 241,
+              "text_bytes": 161,
+              "matches": 2,
+              "ms": 11.886499996762723
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 241,
+              "text_bytes": 161,
+              "matches": 2,
+              "ms": 12.490400025853887
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 241,
+              "text_bytes": 161,
+              "matches": 2,
+              "ms": 13.568299997132272
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 241,
+              "text_bytes": 161,
+              "matches": 2,
+              "ms": 11.155399988638237
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 241,
+              "text_bytes": 161,
+              "matches": 2,
+              "ms": 14.28580001811497
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 241,
+              "text_bytes": 161,
+              "matches": 2,
+              "ms": 12.404099979903549
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 241,
+              "text_bytes": 161,
+              "matches": 2,
+              "ms": 25.293100014096126
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 241,
+              "text_bytes": 161,
+              "matches": 2,
+              "ms": 14.580999995814636
+            }
+          ],
+          "absent": [
+            {
+              "request_bytes": 193,
+              "response_bytes": 86,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 12.073399993823841
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 86,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 14.989799994509667
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 13.608899986138567
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 24.035600014030933
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 13.369099993724376
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 12.811599997803569
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 16.889499995158985
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 13.374300004215911
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 12.286199984373525
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 13.53009999729693
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 15.091200009919703
+            }
+          ],
+          "small": [
+            {
+              "request_bytes": 202,
+              "response_bytes": 156,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 9.864099993137643
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 7.425000017974526
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 8.926000009523705
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 7.750699995085597
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 7.658599992282689
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 6.772799999453127
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 7.626400009030476
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 8.594000013545156
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 6.078500009607524
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 8.23319997289218
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 7.427900010952726
+            }
+          ]
+        },
+        "fff": {
+          "rare": [
+            {
+              "request_bytes": 192,
+              "response_bytes": 260,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 0.8940999978221953
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 260,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 1.1309999972581863
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 1.1871999886352569
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 0.9046999912243336
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 0.8239000162575394
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 0.9123999916482717
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 0.982900004601106
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 1.1374000168871135
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 0.986300001386553
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 0.9539999882690609
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 1.0763999889604747
+            }
+          ],
+          "absent": [
+            {
+              "request_bytes": 194,
+              "response_bytes": 100,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 4.237600020132959
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 100,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 5.310499982442707
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 4.781299998285249
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 4.263100010575727
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 3.9209999958984554
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 4.07300001825206
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 4.424999991897494
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 4.785400000400841
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 3.9963999879546463
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 4.227900004480034
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 5.09530000272207
+            }
+          ],
+          "small": [
+            {
+              "request_bytes": 203,
+              "response_bytes": 174,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.3462999777402729
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.125699986005202
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 0.8224000048357993
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 0.9252000018022954
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.2320000096224248
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 0.8196999842766672
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 0.9331000037491322
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.1723999923560768
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 0.8264000061899424
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 0.9724999836180359
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.09790000715293
+            }
+          ]
+        },
+        "fff-no-content": {
+          "rare": [
+            {
+              "request_bytes": 192,
+              "response_bytes": 260,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 2.222600014647469
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 260,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 2.6012999878730625
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 2.4095000117085874
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 2.299299987498671
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 1.786700013326481
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 2.313700009835884
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 1.8841999990399927
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 2.4320000084117055
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 2.522700000554323
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 2.267000003485009
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 261,
+              "text_bytes": 163,
+              "matches": 2,
+              "ms": 2.448599989293143
+            }
+          ],
+          "absent": [
+            {
+              "request_bytes": 194,
+              "response_bytes": 100,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 7.7842999889981
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 100,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 10.083299974212423
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 9.848999994574115
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 7.6496999827213585
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 6.0477000079117715
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 6.638099992414936
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 6.65690001915209
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 8.065400004852563
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 7.4380999722052366
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 7.807799993315712
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 8.42729999567382
+            }
+          ],
+          "small": [
+            {
+              "request_bytes": 203,
+              "response_bytes": 174,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 2.3224999895319343
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 2.4440000124741346
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.785200001904741
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.5722000098321587
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.716300001135096
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.8586999794933945
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.7512000049464405
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 2.0853999885730445
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.975399994989857
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.9542000081855804
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.8854999798350036
+            }
+          ]
+        },
+        "rg_fresh_process": {
+          "rare": [
+            {
+              "response_bytes": 160,
+              "text_bytes": 160,
+              "matches": 2,
+              "exit_code": 0,
+              "ms": 22.186499991221353
+            },
+            {
+              "response_bytes": 160,
+              "text_bytes": 160,
+              "matches": 2,
+              "exit_code": 0,
+              "ms": 24.583399994298816
+            },
+            {
+              "response_bytes": 160,
+              "text_bytes": 160,
+              "matches": 2,
+              "exit_code": 0,
+              "ms": 20.400700013851747
+            },
+            {
+              "response_bytes": 160,
+              "text_bytes": 160,
+              "matches": 2,
+              "exit_code": 0,
+              "ms": 20.59699999517761
+            },
+            {
+              "response_bytes": 160,
+              "text_bytes": 160,
+              "matches": 2,
+              "exit_code": 0,
+              "ms": 20.81079999334179
+            },
+            {
+              "response_bytes": 160,
+              "text_bytes": 160,
+              "matches": 2,
+              "exit_code": 0,
+              "ms": 21.828199998708442
+            },
+            {
+              "response_bytes": 160,
+              "text_bytes": 160,
+              "matches": 2,
+              "exit_code": 0,
+              "ms": 28.219500003615394
+            },
+            {
+              "response_bytes": 160,
+              "text_bytes": 160,
+              "matches": 2,
+              "exit_code": 0,
+              "ms": 21.26860001590103
+            },
+            {
+              "response_bytes": 160,
+              "text_bytes": 160,
+              "matches": 2,
+              "exit_code": 0,
+              "ms": 20.294000016292557
+            },
+            {
+              "response_bytes": 160,
+              "text_bytes": 160,
+              "matches": 2,
+              "exit_code": 0,
+              "ms": 21.361299994168803
+            },
+            {
+              "response_bytes": 160,
+              "text_bytes": 160,
+              "matches": 2,
+              "exit_code": 0,
+              "ms": 31.67199998279102
+            }
+          ],
+          "absent": [
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 25.772900000447407
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 21.58229998894967
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 23.500499984947965
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 21.38829999603331
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 22.035400004824623
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 22.311799984890968
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 24.5013999810908
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 21.046700014267117
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 21.18680000421591
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 27.773599984357134
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 26.517299993429333
+            }
+          ],
+          "small": [
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 24.27599998190999
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 20.982099988032132
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 20.22860001306981
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 19.330200011609122
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 21.344500011764467
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 21.03149998583831
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 21.561100002145395
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 23.023300018394366
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 22.381999995559454
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 22.28330000070855
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 35.698399995453656
+            }
+          ]
+        }
+      },
+      "resources": {
+        "files": {
+          "initialized": {
+            "private_bytes": 888832,
+            "working_set_bytes": 5738496,
+            "cpu_user_seconds": 0.015625,
+            "cpu_kernel_seconds": 0.0
+          },
+          "after": {
+            "private_bytes": 2093056,
+            "working_set_bytes": 7856128,
+            "cpu_user_seconds": 0.265625,
+            "cpu_kernel_seconds": 0.4375
+          },
+          "exit": {
+            "exit_code": 0,
+            "forced": false,
+            "close_ms": 6.734599999617785
+          }
+        },
+        "fff": {
+          "initialized": {
+            "private_bytes": 49758208,
+            "working_set_bytes": 21921792,
+            "cpu_user_seconds": 0.03125,
+            "cpu_kernel_seconds": 0.03125
+          },
+          "after": {
+            "private_bytes": 147791872,
+            "working_set_bytes": 44482560,
+            "cpu_user_seconds": 0.53125,
+            "cpu_kernel_seconds": 0.359375
+          },
+          "exit": {
+            "exit_code": 0,
+            "forced": false,
+            "close_ms": 8.413200004724786
+          }
+        },
+        "fff-no-content": {
+          "initialized": {
+            "private_bytes": 49745920,
+            "working_set_bytes": 21393408,
+            "cpu_user_seconds": 0.015625,
+            "cpu_kernel_seconds": 0.015625
+          },
+          "after": {
+            "private_bytes": 159715328,
+            "working_set_bytes": 45023232,
+            "cpu_user_seconds": 0.71875,
+            "cpu_kernel_seconds": 1.0
+          },
+          "exit": {
+            "exit_code": 0,
+            "forced": false,
+            "close_ms": 9.517700003925711
+          }
+        }
+      }
+    },
+    "2500": {
+      "cold": {
+        "files": [
+          {
+            "request_bytes": 191,
+            "response_bytes": 2256,
+            "text_bytes": 2105,
+            "matches": 26,
+            "ms": 314.63569999323227,
+            "after": {
+              "private_bytes": 1601536,
+              "working_set_bytes": 7352320,
+              "cpu_user_seconds": 0.125,
+              "cpu_kernel_seconds": 0.453125
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 6.957899982808158
+            }
+          },
+          {
+            "request_bytes": 191,
+            "response_bytes": 2256,
+            "text_bytes": 2105,
+            "matches": 26,
+            "ms": 292.8657000011299,
+            "after": {
+              "private_bytes": 1622016,
+              "working_set_bytes": 7372800,
+              "cpu_user_seconds": 0.1875,
+              "cpu_kernel_seconds": 0.421875
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 7.060599979013205
+            }
+          },
+          {
+            "request_bytes": 191,
+            "response_bytes": 2256,
+            "text_bytes": 2105,
+            "matches": 26,
+            "ms": 292.8797999920789,
+            "after": {
+              "private_bytes": 1617920,
+              "working_set_bytes": 7368704,
+              "cpu_user_seconds": 0.140625,
+              "cpu_kernel_seconds": 0.421875
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 6.926200003363192
+            }
+          },
+          {
+            "request_bytes": 191,
+            "response_bytes": 2256,
+            "text_bytes": 2105,
+            "matches": 26,
+            "ms": 295.21029998431914,
+            "after": {
+              "private_bytes": 1597440,
+              "working_set_bytes": 7340032,
+              "cpu_user_seconds": 0.09375,
+              "cpu_kernel_seconds": 0.484375
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 6.730499997502193
+            }
+          },
+          {
+            "request_bytes": 191,
+            "response_bytes": 2256,
+            "text_bytes": 2105,
+            "matches": 26,
+            "ms": 321.8048999842722,
+            "after": {
+              "private_bytes": 1634304,
+              "working_set_bytes": 7364608,
+              "cpu_user_seconds": 0.125,
+              "cpu_kernel_seconds": 0.421875
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 7.220900006359443
+            }
+          },
+          {
+            "request_bytes": 191,
+            "response_bytes": 2256,
+            "text_bytes": 2105,
+            "matches": 26,
+            "ms": 329.47820000117645,
+            "after": {
+              "private_bytes": 1572864,
+              "working_set_bytes": 7327744,
+              "cpu_user_seconds": 0.125,
+              "cpu_kernel_seconds": 0.40625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 7.331300002988428
+            }
+          },
+          {
+            "request_bytes": 191,
+            "response_bytes": 2256,
+            "text_bytes": 2105,
+            "matches": 26,
+            "ms": 323.92260001506656,
+            "after": {
+              "private_bytes": 1511424,
+              "working_set_bytes": 7262208,
+              "cpu_user_seconds": 0.09375,
+              "cpu_kernel_seconds": 0.46875
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 7.288799999514595
+            }
+          }
+        ],
+        "fff": [
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 145.68789998884313,
+            "after": {
+              "private_bytes": 104587264,
+              "working_set_bytes": 34611200,
+              "cpu_user_seconds": 0.203125,
+              "cpu_kernel_seconds": 0.171875
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 23.944699991261587
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 146.98439999483526,
+            "after": {
+              "private_bytes": 105869312,
+              "working_set_bytes": 34742272,
+              "cpu_user_seconds": 0.1875,
+              "cpu_kernel_seconds": 0.3125
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 8.4762999904342
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 182.48039999161847,
+            "after": {
+              "private_bytes": 118091776,
+              "working_set_bytes": 41037824,
+              "cpu_user_seconds": 0.515625,
+              "cpu_kernel_seconds": 0.546875
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 17.45759998448193
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 143.39069998823106,
+            "after": {
+              "private_bytes": 100990976,
+              "working_set_bytes": 34344960,
+              "cpu_user_seconds": 0.21875,
+              "cpu_kernel_seconds": 0.21875
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 8.521600015228614
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 148.7071999872569,
+            "after": {
+              "private_bytes": 106094592,
+              "working_set_bytes": 34873344,
+              "cpu_user_seconds": 0.140625,
+              "cpu_kernel_seconds": 0.328125
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 11.249999981373549
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 210.05480000167154,
+            "after": {
+              "private_bytes": 116985856,
+              "working_set_bytes": 42504192,
+              "cpu_user_seconds": 0.25,
+              "cpu_kernel_seconds": 0.703125
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 10.762799996882677
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 197.7531000156887,
+            "after": {
+              "private_bytes": 117219328,
+              "working_set_bytes": 42512384,
+              "cpu_user_seconds": 0.5,
+              "cpu_kernel_seconds": 0.546875
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 13.904300023568794
+            }
+          }
+        ],
+        "fff-no-content": [
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 177.78540001017973,
+            "after": {
+              "private_bytes": 107692032,
+              "working_set_bytes": 35540992,
+              "cpu_user_seconds": 0.234375,
+              "cpu_kernel_seconds": 0.40625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 9.300400008214638
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 177.3333999735769,
+            "after": {
+              "private_bytes": 108617728,
+              "working_set_bytes": 35614720,
+              "cpu_user_seconds": 0.203125,
+              "cpu_kernel_seconds": 0.34375
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 9.23200001125224
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 176.53470000368543,
+            "after": {
+              "private_bytes": 108453888,
+              "working_set_bytes": 35770368,
+              "cpu_user_seconds": 0.171875,
+              "cpu_kernel_seconds": 0.328125
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 10.46620000852272
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 179.1959000111092,
+            "after": {
+              "private_bytes": 108806144,
+              "working_set_bytes": 35893248,
+              "cpu_user_seconds": 0.25,
+              "cpu_kernel_seconds": 0.359375
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 8.553899999242276
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 182.30919999768957,
+            "after": {
+              "private_bytes": 107560960,
+              "working_set_bytes": 35663872,
+              "cpu_user_seconds": 0.234375,
+              "cpu_kernel_seconds": 0.4375
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 23.626200010767207
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 188.48179999622516,
+            "after": {
+              "private_bytes": 107028480,
+              "working_set_bytes": 35549184,
+              "cpu_user_seconds": 0.21875,
+              "cpu_kernel_seconds": 0.390625
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 13.336800009710714
+            }
+          },
+          {
+            "request_bytes": 192,
+            "response_bytes": 2324,
+            "text_bytes": 2131,
+            "matches": 26,
+            "ms": 222.46469999663532,
+            "after": {
+              "private_bytes": 108793856,
+              "working_set_bytes": 35872768,
+              "cpu_user_seconds": 0.171875,
+              "cpu_kernel_seconds": 0.546875
+            },
+            "exit": {
+              "exit_code": 0,
+              "forced": false,
+              "close_ms": 12.78479999746196
+            }
+          }
+        ]
+      },
+      "warm": {
+        "files": {
+          "rare": [
+            {
+              "request_bytes": 191,
+              "response_bytes": 2256,
+              "text_bytes": 2105,
+              "matches": 26,
+              "ms": 276.48639999097213
+            },
+            {
+              "request_bytes": 191,
+              "response_bytes": 2256,
+              "text_bytes": 2105,
+              "matches": 26,
+              "ms": 293.5732999758329
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 2257,
+              "text_bytes": 2105,
+              "matches": 26,
+              "ms": 284.2430000018794
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 2257,
+              "text_bytes": 2105,
+              "matches": 26,
+              "ms": 289.25950001575984
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 2257,
+              "text_bytes": 2105,
+              "matches": 26,
+              "ms": 298.84339999989606
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 2257,
+              "text_bytes": 2105,
+              "matches": 26,
+              "ms": 310.04959999700077
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 2257,
+              "text_bytes": 2105,
+              "matches": 26,
+              "ms": 286.72000000369735
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 2257,
+              "text_bytes": 2105,
+              "matches": 26,
+              "ms": 310.77390001155436
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 2257,
+              "text_bytes": 2105,
+              "matches": 26,
+              "ms": 308.21849999483675
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 2257,
+              "text_bytes": 2105,
+              "matches": 26,
+              "ms": 291.6886000020895
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 2257,
+              "text_bytes": 2105,
+              "matches": 26,
+              "ms": 307.2785999975167
+            }
+          ],
+          "absent": [
+            {
+              "request_bytes": 193,
+              "response_bytes": 86,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 287.40830000606366
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 86,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 306.5117000078317
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 304.12640000577085
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 282.47219999320805
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 311.0216000059154
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 320.1849999895785
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 285.28609999921173
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 298.5830999969039
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 312.42309999652207
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 311.2801999959629
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 87,
+              "text_bytes": 12,
+              "matches": 0,
+              "ms": 273.9226999983657
+            }
+          ],
+          "small": [
+            {
+              "request_bytes": 202,
+              "response_bytes": 156,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 12.14310000068508
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 10.232999979052693
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 10.167800006456673
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 12.635000020964071
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 10.7136000005994
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 12.607799988472834
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 11.0648000263609
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 10.816699999850243
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 11.373499990440905
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 12.220600008731708
+            },
+            {
+              "request_bytes": 203,
+              "response_bytes": 157,
+              "text_bytes": 80,
+              "matches": 1,
+              "ms": 10.067099996376783
+            }
+          ]
+        },
+        "fff": {
+          "rare": [
+            {
+              "request_bytes": 192,
+              "response_bytes": 2324,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 1.6737999976612628
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 2324,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 1.879399991594255
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 1.68009998742491
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 1.5258000057656318
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 2.2154999896883965
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 2.1263999806251377
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 1.643399999011308
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 2.862599998479709
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 1.4538000104948878
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 1.7955999937839806
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 2.4713999882806093
+            }
+          ],
+          "absent": [
+            {
+              "request_bytes": 194,
+              "response_bytes": 100,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 40.23040001629852
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 100,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 47.27380000986159
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 38.33840001607314
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 43.05440001189709
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 41.272500006016344
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 38.733699999284
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 39.10639998503029
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 38.894800003618
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 38.910500006750226
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 39.038199989590794
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 39.588999992702156
+            }
+          ],
+          "small": [
+            {
+              "request_bytes": 203,
+              "response_bytes": 174,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.2855999812018126
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.196099998196587
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 0.9744999988470227
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.487700006691739
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.3352999812923372
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.2908000207971781
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.7148999904748052
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.520999998319894
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 0.9506000205874443
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.208400004543364
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 1.1879999947268516
+            }
+          ]
+        },
+        "fff-no-content": {
+          "rare": [
+            {
+              "request_bytes": 192,
+              "response_bytes": 2324,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 36.20699999737553
+            },
+            {
+              "request_bytes": 192,
+              "response_bytes": 2324,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 33.953100006328896
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 33.359000022755936
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 37.80429999460466
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 48.12120000133291
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 36.494300002232194
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 36.857099999906495
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 44.633999990765005
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 37.72930000559427
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 39.109300007112324
+            },
+            {
+              "request_bytes": 193,
+              "response_bytes": 2325,
+              "text_bytes": 2131,
+              "matches": 26,
+              "ms": 45.54550000466406
+            }
+          ],
+          "absent": [
+            {
+              "request_bytes": 194,
+              "response_bytes": 100,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 169.560200010892
+            },
+            {
+              "request_bytes": 194,
+              "response_bytes": 100,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 172.5993999862112
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 155.1321999868378
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 166.53669998049736
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 155.4337999841664
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 173.4473000105936
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 167.6142000069376
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 161.1822000122629
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 159.24060001270846
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 191.1530000215862
+            },
+            {
+              "request_bytes": 195,
+              "response_bytes": 101,
+              "text_bytes": 10,
+              "matches": 0,
+              "ms": 155.28839998296462
+            }
+          ],
+          "small": [
+            {
+              "request_bytes": 203,
+              "response_bytes": 174,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 5.111999984364957
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 3.2933999900706112
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 5.3573000186588615
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 3.989499993622303
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 3.833499999018386
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 3.793899988522753
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 4.483500000787899
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 2.9166999738663435
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 5.210499977692962
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 4.014000005554408
+            },
+            {
+              "request_bytes": 204,
+              "response_bytes": 175,
+              "text_bytes": 81,
+              "matches": 1,
+              "ms": 3.384600015124306
+            }
+          ]
+        },
+        "rg_fresh_process": {
+          "rare": [
+            {
+              "response_bytes": 2080,
+              "text_bytes": 2080,
+              "matches": 26,
+              "exit_code": 0,
+              "ms": 65.60649999300949
+            },
+            {
+              "response_bytes": 2080,
+              "text_bytes": 2080,
+              "matches": 26,
+              "exit_code": 0,
+              "ms": 61.49549997644499
+            },
+            {
+              "response_bytes": 2080,
+              "text_bytes": 2080,
+              "matches": 26,
+              "exit_code": 0,
+              "ms": 54.860000003827736
+            },
+            {
+              "response_bytes": 2080,
+              "text_bytes": 2080,
+              "matches": 26,
+              "exit_code": 0,
+              "ms": 70.83039998542517
+            },
+            {
+              "response_bytes": 2080,
+              "text_bytes": 2080,
+              "matches": 26,
+              "exit_code": 0,
+              "ms": 55.654400028288364
+            },
+            {
+              "response_bytes": 2080,
+              "text_bytes": 2080,
+              "matches": 26,
+              "exit_code": 0,
+              "ms": 65.90090002282523
+            },
+            {
+              "response_bytes": 2080,
+              "text_bytes": 2080,
+              "matches": 26,
+              "exit_code": 0,
+              "ms": 76.94709999486804
+            },
+            {
+              "response_bytes": 2080,
+              "text_bytes": 2080,
+              "matches": 26,
+              "exit_code": 0,
+              "ms": 57.526899996446446
+            },
+            {
+              "response_bytes": 2080,
+              "text_bytes": 2080,
+              "matches": 26,
+              "exit_code": 0,
+              "ms": 58.42439999105409
+            },
+            {
+              "response_bytes": 2080,
+              "text_bytes": 2080,
+              "matches": 26,
+              "exit_code": 0,
+              "ms": 79.65580001473427
+            },
+            {
+              "response_bytes": 2080,
+              "text_bytes": 2080,
+              "matches": 26,
+              "exit_code": 0,
+              "ms": 54.31750000570901
+            }
+          ],
+          "absent": [
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 75.00049998634495
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 58.58400001307018
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 68.28259999747388
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 67.26099998923019
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 56.12419999670237
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 62.04710001475178
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 73.62519999151118
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 57.18429997796193
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 71.31500000832602
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 71.40740001341328
+            },
+            {
+              "response_bytes": 0,
+              "text_bytes": 0,
+              "matches": 0,
+              "exit_code": 1,
+              "ms": 58.37199999950826
+            }
+          ],
+          "small": [
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 37.79830000712536
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 22.70689999568276
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 21.14820000133477
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 22.959199995966628
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 22.398300003260374
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 24.718200002098456
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 24.058999988483265
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 23.570099991047755
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 25.27050001663156
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 23.03609999944456
+            },
+            {
+              "response_bytes": 80,
+              "text_bytes": 80,
+              "matches": 1,
+              "exit_code": 0,
+              "ms": 20.684299990534782
+            }
+          ]
+        }
+      },
+      "resources": {
+        "files": {
+          "initialized": {
+            "private_bytes": 925696,
+            "working_set_bytes": 5754880,
+            "cpu_user_seconds": 0.0,
+            "cpu_kernel_seconds": 0.015625
+          },
+          "after": {
+            "private_bytes": 2174976,
+            "working_set_bytes": 7925760,
+            "cpu_user_seconds": 3.234375,
+            "cpu_kernel_seconds": 12.859375
+          },
+          "exit": {
+            "exit_code": 0,
+            "forced": false,
+            "close_ms": 7.152900012442842
+          }
+        },
+        "fff": {
+          "initialized": {
+            "private_bytes": 49713152,
+            "working_set_bytes": 21975040,
+            "cpu_user_seconds": 0.03125,
+            "cpu_kernel_seconds": 0.03125
+          },
+          "after": {
+            "private_bytes": 172449792,
+            "working_set_bytes": 52600832,
+            "cpu_user_seconds": 1.609375,
+            "cpu_kernel_seconds": 5.734375
+          },
+          "exit": {
+            "exit_code": 0,
+            "forced": false,
+            "close_ms": 10.883100010687485
+          }
+        },
+        "fff-no-content": {
+          "initialized": {
+            "private_bytes": 49618944,
+            "working_set_bytes": 21381120,
+            "cpu_user_seconds": 0.015625,
+            "cpu_kernel_seconds": 0.03125
+          },
+          "after": {
+            "private_bytes": 194408448,
+            "working_set_bytes": 56934400,
+            "cpu_user_seconds": 3.234375,
+            "cpu_kernel_seconds": 33.875
+          },
+          "exit": {
+            "exit_code": 0,
+            "forced": false,
+            "close_ms": 11.323300015646964
+          }
+        }
+      }
+    }
+  }
+}

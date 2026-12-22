@@ -8,18 +8,18 @@
 
 Codex Files 把这些查询放进一个轻量的本地 [MCP](https://modelcontextprotocol.io/) 进程。它按需读磁盘，无需先建索引。阅读、搜索和统计直接在 Rust 程序中完成，查 Git 才调用本机 Git。日常改代码用 Codex 原生的 `apply_patch`，构建和测试继续用终端。
 
-| Windows x64 发行版 | 本机实测 |
+| Windows x64 版 1.11.0 | 本机实测 |
 | --- | ---: |
-| 单个可执行文件，无需另装 Rust、Python 或 Node.js | **3.38 MiB** |
-| 完成五种查询后的工作集，含共享页面 | **7.11 MiB** |
+| 单个可执行文件，无需另装 Rust、Python 或 Node.js | **3.41 MiB** |
+| 完成五种查询后的工作集，含共享页面 | **7.12 MiB** |
 | 同一时刻的专用提交内存 | **1.11 MiB** |
-| 客户端关闭输入后，到进程正常退出 | **7.07 ms** |
+| 客户端关闭输入后，到进程正常退出 | **6.91 ms** |
 
-内存和退出时间取自 [21 次独立启动](benchmarks/README.md#一个进程占多少资源)的中位数。两种内存口径不能相加。客户端可以继续复用连接，所以助手答完一条消息时，进程可能仍在运行。
+内存和退出时间取自 [21 次独立启动](benchmarks/footprint-1.11.0.json)的中位数。两种内存口径不能相加。客户端可以继续复用连接，所以助手答完一条消息时，进程可能仍在运行。
 
 ## 原生 Codex 加上 Files，能省多少时间？
 
-我们让同一个 GPT-6 Luna 做了六对任务。每对都用相同的问题和文件，先后顺序交替。原生组不加载个人工具配置，另一组只加只读 Files。两组都开自动审批，题目不指定工具。
+我们让同一个 GPT-6 Luna 做了六对任务。每对都用相同的问题和文件，先后顺序交替。原生组不加载个人工具配置，另一组只加只读的 Files 1.10.2。两组都开自动审批，题目不指定工具。
 
 **12 次全部答对。** 从启动 Codex CLI 到答完，原生组中位数 **13.43 秒**，启用 Files 后 **10.22 秒**。两组各用了 8 次文件查询或命令。启用 Files 后，Shell 命令从 8 次降到 3 次。
 
@@ -46,17 +46,23 @@ Codex Files 把这些查询放进一个轻量的本地 [MCP](https://modelcontex
 
 </details>
 
+**1.11 搜索实测。** 换成六对找代码和找文件的题，1.10.2 答对 6 题，1.11.0 答对 5 题。新版的中位数略低，六题合计却多用 24.62 秒。最慢的那题有四次命令和五次 Files 查询。[逐题时间图](docs/search.svg) · [回看错题与复测方法](benchmarks/README.md#两版搜索实测)
+
 ## 在这个仓库试一次
 
-> `max_per_file` 在源码和测试里怎么用？每个文件给我一处，带上后面的代码。再看一下当前改动和最近三次提交。
+> `grep` 和 `grep_hits` 在哪里声明？各自调用了什么？再看一下当前改动和最近三次提交。
 
-第一步用 `grep` 搜两个目录。每个文件取一处，从命中行起读四行。这样可以直接看到 [测试里的断言](qa/grep.py)，省去把搜索结果里的路径和行号再抄一遍。
+先用 `grep` 一次查两个名字，把声明后面两行也带回来。
 
 ```json
-{"paths":["src","qa"],"pattern":"max_per_file","literal":true,"max_per_file":1,"then_read":4}
+{"path":"src","pattern":["grep","grep_hits"],"definitions":true,"context":[0,2]}
 ```
 
-第二步用 `git` 合查分支、短状态、工作区与暂存区的增删行数和最近三次提交。查完整补丁或提交代码，仍用原生 Git。
+本仓库里的两处声明都在 [src/search.rs](src/search.rs)。`definitions` 按常见单行写法找候选，查不到时去掉它再搜一遍。多个词共用一页，想确认某个词有没有出现，先看是否还有 `next`。
+
+只记得路径里的几个字母时，试试 `find` 传 `{"path":"src","fuzzy":"fndeng","pattern":"*.rs","limit":3}`。排第一的应该是 [src/find_engine.rs](src/find_engine.rs)。先读正文确认，再动手改。
+
+最后用 `git` 合查分支、短状态、工作区与暂存区的增删行数和最近三次提交。查完整补丁或提交代码，仍用原生 Git。
 
 ```json
 {"status":true,"diff":"both","log":3}
@@ -102,10 +108,12 @@ Codex Files 把这些查询放进一个轻量的本地 [MCP](https://modelcontex
 | 让助手跨电脑跑命令、读文档、传文件 | [Fastctx 1.x 预览版](https://github.com/yc-duan/fastctx/blob/v1.0.1-beta.35/README.zh-CN.md) 把这些工作接入 `run`。 |
 | 在终端精细控制文本搜索 | [ripgrep](https://github.com/BurntSushi/ripgrep) 提供丰富的搜索和过滤选项。 |
 
+已知文件名特征和正文条件时，可以直接用 `grep` 的 `glob` 缩小范围。[实际例子](benchmarks/README.md#九次调用花在哪里)里，找出一笔结算只需一次查询。要反复搜遍整个仓库，值得试试索引。在我们生成的 2,500 个文件中，复用连接查一个少见的词，FFF 用了 1.80 毫秒，Files 用了 293.57 毫秒。刚写完文件就查，两者表现又有不同。[完整对照](benchmarks/README.md#仓库大小和写入时机)
+
 ## 安装
 
 1. 从 [Releases](https://github.com/pieable/codex-file-tools/releases/latest) 下载 `codex-files-windows-x64.zip`，核对同页的 SHA256，解压到固定位置。例如 `D:\Tools\codex-files\`。
-2. 运行 `D:\Tools\codex-files\codex-files.exe --version`，应显示 `codex-files 1.10.2`。打开 [Codex 的配置文件](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) `~/.codex/config.toml`，按实际位置填写。已有同名配置就修改原条目。
+2. 运行 `D:\Tools\codex-files\codex-files.exe --version`，应显示 `codex-files 1.11.0`。打开 [Codex 的配置文件](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) `~/.codex/config.toml`，按实际位置填写。已有同名配置就修改原条目。
 
 ```toml
 [mcp_servers.files]

@@ -206,6 +206,65 @@ def exercise(binary, root):
             raise AssertionError("summary pagination did not finish")
         assert pages == extensions["groups"]
 
+        # Explicit fuzzy searches recurse by default and compose with filters,
+        # sorting, batches and pagination.
+        ranked = root / "ranked"
+        (ranked / "nested").mkdir(parents=True)
+        for name in ("report", "report-final.txt", "re_port.txt",
+                     "r-e-p-o-r-t.txt", "nested/report.txt", "unrelated.txt"):
+            (ranked / name).write_text("x", encoding="utf-8")
+        fuzzy = dict(path="ranked", fuzzy="REPORT", type="file", out="names")
+        items = find(**fuzzy)["items"]
+        assert items[0] == "report" and items.index("report-final.txt") < items.index("r-e-p-o-r-t.txt"), items
+        assert "nested/report.txt" in items and "unrelated.txt" not in items, items
+        assert find(**dict(fuzzy, pattern="*.txt", sort="path"))["items"] == sorted(
+            i for i in items if i.endswith(".txt")
+        )
+        assert find(**dict(fuzzy, depth=1))["items"] == [
+            i for i in items if "/" not in i
+        ]
+        assert find(path="ranked", fuzzy="nested\\report", type="file",
+                    out="names")["items"] == ["nested/report.txt"]
+        pages, offset = [], 0
+        while True:
+            q = dict(fuzzy, offset=offset, limit=2)
+            page = find(**q)
+            assert page == find(queries=[q])["results"][0]
+            pages.extend(page["items"])
+            if "next" not in page:
+                break
+            assert page["next"] > offset
+            offset = page["next"]
+        assert pages == items, pages
+        assert find(path="ranked", fuzzy="report", type="file",
+                    out="summary")["count"] == len(items)
+        c.call("find", dict(path="ranked", fuzzy="---"), error=True)
+        (ranked / "report").unlink()
+        (ranked / "report").mkdir()
+        (ranked / "report" / "notes.txt").write_text("x", encoding="utf-8")
+        directory_hits = find(path="ranked", fuzzy="report", type="file", out="names")["items"]
+        assert "report/notes.txt" in directory_hits, directory_hits
+        assert directory_hits.index("nested/report.txt") < directory_hits.index("report/notes.txt")
+        assert find(path="ranked", fuzzy="字" * 4096, type="file", out="names")["items"] == []
+        # Default fuzzy enumeration and summary include both files and directories.
+        shallow = find(path="ranked", fuzzy="report", depth=1, out="stat")["items"]
+        totals = find(path="ranked", fuzzy="report", depth=1, out="summary")
+        assert any(i["kind"] == "dir" for i in shallow), shallow
+        assert totals == {"count": len(shallow), "bytes": sum(
+            i["bytes"] for i in shallow if i["kind"] == "file"
+        )}, (shallow, totals)
+        asc = find(path="ranked", fuzzy="report-final.txt", order="asc", limit=1,
+                   out="names")["items"]
+        assert asc == ["report-final.txt"], asc
+        reversed_order = find(path="ranked", fuzzy="report", order="desc",
+                              out="names")["items"]
+        forward_order = find(path="ranked", fuzzy="report", order="asc",
+                             out="names")["items"]
+        assert set(reversed_order) == set(forward_order)
+        assert reversed_order[0] != forward_order[0]
+        grouped = find(path="ranked", fuzzy="no-match", group_by="parent", out="data")
+        assert all(g["count"] == 0 for g in grouped["groups"]), grouped
+
         # Advanced find still composes with reading and snapshot recall.
         flow = root / "flow"
         (flow / "folder").mkdir(parents=True)

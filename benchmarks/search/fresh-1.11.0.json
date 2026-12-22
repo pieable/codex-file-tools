@@ -1,0 +1,4654 @@
+{
+  "samples_per_operation": 10,
+  "window_seconds": 3.0,
+  "poll_interval_seconds": 0.02,
+  "observation": "Correct means target token and path match, or an explicit no-match response for deletion; it does not establish global index freshness. First search follows filesystem operation; subsequent calls sleep interval after response. Window bounds start times, not call completion. Timing uses perf_counter.",
+  "binaries": {
+    "files": {
+      "version": "codex-files 1.11.0",
+      "sha256": "8a7c2acae8295a648e7b996b3af72a125cb1d8caf60bcb7bd587707a55d91d1f"
+    },
+    "fff": {
+      "version": "fff-mcp 0.12.1 (a0ad633f6a2657752dab89b4819249a3115faaf6)",
+      "sha256": "e59f1778e0e7efc2acf237c97fcdcc12dd8757c44052c1cf9bfa28ad53745657"
+    }
+  },
+  "results": {
+    "files": [
+      {
+        "operation": "rewrite",
+        "sample": 0,
+        "expected": [
+          [
+            "rewrite_00.txt",
+            1,
+            "NEW_rewrite_00"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 4.073,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_00.txt",
+                1,
+                "NEW_rewrite_00"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_00.txt:1: NEW_rewrite_00"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 1,
+        "expected": [
+          [
+            "rewrite_01.txt",
+            1,
+            "NEW_rewrite_01"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 4.306,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_01.txt",
+                1,
+                "NEW_rewrite_01"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_01.txt:1: NEW_rewrite_01"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 2,
+        "expected": [
+          [
+            "rewrite_02.txt",
+            1,
+            "NEW_rewrite_02"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.001,
+            "end_ms": 5.412,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_02.txt",
+                1,
+                "NEW_rewrite_02"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_02.txt:1: NEW_rewrite_02"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 3,
+        "expected": [
+          [
+            "rewrite_03.txt",
+            1,
+            "NEW_rewrite_03"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 5.353,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_03.txt",
+                1,
+                "NEW_rewrite_03"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_03.txt:1: NEW_rewrite_03"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 4,
+        "expected": [
+          [
+            "rewrite_04.txt",
+            1,
+            "NEW_rewrite_04"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.001,
+            "end_ms": 4.41,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_04.txt",
+                1,
+                "NEW_rewrite_04"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_04.txt:1: NEW_rewrite_04"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 5,
+        "expected": [
+          [
+            "rewrite_05.txt",
+            1,
+            "NEW_rewrite_05"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 4.504,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_05.txt",
+                1,
+                "NEW_rewrite_05"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_05.txt:1: NEW_rewrite_05"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 6,
+        "expected": [
+          [
+            "rewrite_06.txt",
+            1,
+            "NEW_rewrite_06"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 5.849,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_06.txt",
+                1,
+                "NEW_rewrite_06"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_06.txt:1: NEW_rewrite_06"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 7,
+        "expected": [
+          [
+            "rewrite_07.txt",
+            1,
+            "NEW_rewrite_07"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 6.639,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_07.txt",
+                1,
+                "NEW_rewrite_07"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_07.txt:1: NEW_rewrite_07"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 8,
+        "expected": [
+          [
+            "rewrite_08.txt",
+            1,
+            "NEW_rewrite_08"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 7.33,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_08.txt",
+                1,
+                "NEW_rewrite_08"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_08.txt:1: NEW_rewrite_08"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 9,
+        "expected": [
+          [
+            "rewrite_09.txt",
+            1,
+            "NEW_rewrite_09"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 5.522,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_09.txt",
+                1,
+                "NEW_rewrite_09"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_09.txt:1: NEW_rewrite_09"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 0,
+        "expected": [
+          [
+            "replace_00.txt",
+            1,
+            "NEW_replace_00"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 6.213,
+            "correct": true,
+            "hits": [
+              [
+                "replace_00.txt",
+                1,
+                "NEW_replace_00"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_00.txt:1: NEW_replace_00"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 1,
+        "expected": [
+          [
+            "replace_01.txt",
+            1,
+            "NEW_replace_01"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 6.936,
+            "correct": true,
+            "hits": [
+              [
+                "replace_01.txt",
+                1,
+                "NEW_replace_01"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_01.txt:1: NEW_replace_01"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 2,
+        "expected": [
+          [
+            "replace_02.txt",
+            1,
+            "NEW_replace_02"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.006,
+            "end_ms": 7.514,
+            "correct": true,
+            "hits": [
+              [
+                "replace_02.txt",
+                1,
+                "NEW_replace_02"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_02.txt:1: NEW_replace_02"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 3,
+        "expected": [
+          [
+            "replace_03.txt",
+            1,
+            "NEW_replace_03"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.004,
+            "end_ms": 7.536,
+            "correct": true,
+            "hits": [
+              [
+                "replace_03.txt",
+                1,
+                "NEW_replace_03"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_03.txt:1: NEW_replace_03"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 4,
+        "expected": [
+          [
+            "replace_04.txt",
+            1,
+            "NEW_replace_04"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 8.028,
+            "correct": true,
+            "hits": [
+              [
+                "replace_04.txt",
+                1,
+                "NEW_replace_04"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_04.txt:1: NEW_replace_04"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 5,
+        "expected": [
+          [
+            "replace_05.txt",
+            1,
+            "NEW_replace_05"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 8.319,
+            "correct": true,
+            "hits": [
+              [
+                "replace_05.txt",
+                1,
+                "NEW_replace_05"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_05.txt:1: NEW_replace_05"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 6,
+        "expected": [
+          [
+            "replace_06.txt",
+            1,
+            "NEW_replace_06"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 7.647,
+            "correct": true,
+            "hits": [
+              [
+                "replace_06.txt",
+                1,
+                "NEW_replace_06"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_06.txt:1: NEW_replace_06"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 7,
+        "expected": [
+          [
+            "replace_07.txt",
+            1,
+            "NEW_replace_07"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 10.121,
+            "correct": true,
+            "hits": [
+              [
+                "replace_07.txt",
+                1,
+                "NEW_replace_07"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_07.txt:1: NEW_replace_07"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 8,
+        "expected": [
+          [
+            "replace_08.txt",
+            1,
+            "NEW_replace_08"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.008,
+            "end_ms": 9.204,
+            "correct": true,
+            "hits": [
+              [
+                "replace_08.txt",
+                1,
+                "NEW_replace_08"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_08.txt:1: NEW_replace_08"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 9,
+        "expected": [
+          [
+            "replace_09.txt",
+            1,
+            "NEW_replace_09"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "[no results]"
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 6.767,
+            "correct": true,
+            "hits": [
+              [
+                "replace_09.txt",
+                1,
+                "NEW_replace_09"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_09.txt:1: NEW_replace_09"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 0,
+        "expected": [
+          [
+            "create_00.txt",
+            1,
+            "NEW_create_00"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 8.477,
+            "correct": true,
+            "hits": [
+              [
+                "create_00.txt",
+                1,
+                "NEW_create_00"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_00.txt:1: NEW_create_00"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 1,
+        "expected": [
+          [
+            "create_01.txt",
+            1,
+            "NEW_create_01"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 8.426,
+            "correct": true,
+            "hits": [
+              [
+                "create_01.txt",
+                1,
+                "NEW_create_01"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_01.txt:1: NEW_create_01"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 2,
+        "expected": [
+          [
+            "create_02.txt",
+            1,
+            "NEW_create_02"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 8.209,
+            "correct": true,
+            "hits": [
+              [
+                "create_02.txt",
+                1,
+                "NEW_create_02"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_02.txt:1: NEW_create_02"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 3,
+        "expected": [
+          [
+            "create_03.txt",
+            1,
+            "NEW_create_03"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 11.607,
+            "correct": true,
+            "hits": [
+              [
+                "create_03.txt",
+                1,
+                "NEW_create_03"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_03.txt:1: NEW_create_03"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 4,
+        "expected": [
+          [
+            "create_04.txt",
+            1,
+            "NEW_create_04"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 11.102,
+            "correct": true,
+            "hits": [
+              [
+                "create_04.txt",
+                1,
+                "NEW_create_04"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_04.txt:1: NEW_create_04"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 5,
+        "expected": [
+          [
+            "create_05.txt",
+            1,
+            "NEW_create_05"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 10.413,
+            "correct": true,
+            "hits": [
+              [
+                "create_05.txt",
+                1,
+                "NEW_create_05"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_05.txt:1: NEW_create_05"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 6,
+        "expected": [
+          [
+            "create_06.txt",
+            1,
+            "NEW_create_06"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 9.468,
+            "correct": true,
+            "hits": [
+              [
+                "create_06.txt",
+                1,
+                "NEW_create_06"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_06.txt:1: NEW_create_06"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 7,
+        "expected": [
+          [
+            "create_07.txt",
+            1,
+            "NEW_create_07"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.004,
+            "end_ms": 8.337,
+            "correct": true,
+            "hits": [
+              [
+                "create_07.txt",
+                1,
+                "NEW_create_07"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_07.txt:1: NEW_create_07"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 8,
+        "expected": [
+          [
+            "create_08.txt",
+            1,
+            "NEW_create_08"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 10.746,
+            "correct": true,
+            "hits": [
+              [
+                "create_08.txt",
+                1,
+                "NEW_create_08"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_08.txt:1: NEW_create_08"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 9,
+        "expected": [
+          [
+            "create_09.txt",
+            1,
+            "NEW_create_09"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 9.767,
+            "correct": true,
+            "hits": [
+              [
+                "create_09.txt",
+                1,
+                "NEW_create_09"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_09.txt:1: NEW_create_09"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 0,
+        "expected": [
+          [
+            "rename_00_renamed.txt",
+            1,
+            "OLD_rename_00"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 9.023,
+            "correct": true,
+            "hits": [
+              [
+                "rename_00_renamed.txt",
+                1,
+                "OLD_rename_00"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_00_renamed.txt:1: OLD_rename_00"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 1,
+        "expected": [
+          [
+            "rename_01_renamed.txt",
+            1,
+            "OLD_rename_01"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 9.724,
+            "correct": true,
+            "hits": [
+              [
+                "rename_01_renamed.txt",
+                1,
+                "OLD_rename_01"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_01_renamed.txt:1: OLD_rename_01"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 2,
+        "expected": [
+          [
+            "rename_02_renamed.txt",
+            1,
+            "OLD_rename_02"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 9.692,
+            "correct": true,
+            "hits": [
+              [
+                "rename_02_renamed.txt",
+                1,
+                "OLD_rename_02"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_02_renamed.txt:1: OLD_rename_02"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 3,
+        "expected": [
+          [
+            "rename_03_renamed.txt",
+            1,
+            "OLD_rename_03"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 9.325,
+            "correct": true,
+            "hits": [
+              [
+                "rename_03_renamed.txt",
+                1,
+                "OLD_rename_03"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_03_renamed.txt:1: OLD_rename_03"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 4,
+        "expected": [
+          [
+            "rename_04_renamed.txt",
+            1,
+            "OLD_rename_04"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 9.212,
+            "correct": true,
+            "hits": [
+              [
+                "rename_04_renamed.txt",
+                1,
+                "OLD_rename_04"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_04_renamed.txt:1: OLD_rename_04"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 5,
+        "expected": [
+          [
+            "rename_05_renamed.txt",
+            1,
+            "OLD_rename_05"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 9.028,
+            "correct": true,
+            "hits": [
+              [
+                "rename_05_renamed.txt",
+                1,
+                "OLD_rename_05"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_05_renamed.txt:1: OLD_rename_05"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 6,
+        "expected": [
+          [
+            "rename_06_renamed.txt",
+            1,
+            "OLD_rename_06"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 9.52,
+            "correct": true,
+            "hits": [
+              [
+                "rename_06_renamed.txt",
+                1,
+                "OLD_rename_06"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_06_renamed.txt:1: OLD_rename_06"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 7,
+        "expected": [
+          [
+            "rename_07_renamed.txt",
+            1,
+            "OLD_rename_07"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 8.906,
+            "correct": true,
+            "hits": [
+              [
+                "rename_07_renamed.txt",
+                1,
+                "OLD_rename_07"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_07_renamed.txt:1: OLD_rename_07"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 8,
+        "expected": [
+          [
+            "rename_08_renamed.txt",
+            1,
+            "OLD_rename_08"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 8.934,
+            "correct": true,
+            "hits": [
+              [
+                "rename_08_renamed.txt",
+                1,
+                "OLD_rename_08"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_08_renamed.txt:1: OLD_rename_08"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 9,
+        "expected": [
+          [
+            "rename_09_renamed.txt",
+            1,
+            "OLD_rename_09"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 8.41,
+            "correct": true,
+            "hits": [
+              [
+                "rename_09_renamed.txt",
+                1,
+                "OLD_rename_09"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_09_renamed.txt:1: OLD_rename_09"
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 0,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.001,
+            "end_ms": 8.878,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "[no results]"
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 1,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.001,
+            "end_ms": 8.498,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "[no results]"
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 2,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.001,
+            "end_ms": 9.191,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "[no results]"
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 3,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 7.96,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "[no results]"
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 4,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.001,
+            "end_ms": 7.744,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "[no results]"
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 5,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 9.753,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "[no results]"
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 6,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 11.009,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "[no results]"
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 7,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 11.501,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "[no results]"
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 8,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.001,
+            "end_ms": 10.082,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "[no results]"
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 9,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 9.934,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "[no results]"
+          }
+        ]
+      }
+    ],
+    "fff": [
+      {
+        "operation": "rewrite",
+        "sample": 0,
+        "expected": [
+          [
+            "rewrite_00.txt",
+            1,
+            "NEW_rewrite_00"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 2.652,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          },
+          {
+            "start_ms": 22.965,
+            "end_ms": 24.588,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          },
+          {
+            "start_ms": 44.768,
+            "end_ms": 46.037,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          },
+          {
+            "start_ms": 66.387,
+            "end_ms": 67.354,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_00.txt",
+                1,
+                "NEW_rewrite_00"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_00.txt\n 1: NEW_rewrite_00"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 1,
+        "expected": [
+          [
+            "rewrite_01.txt",
+            1,
+            "NEW_rewrite_01"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 3.042,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 1 approximate:\nrewrite_00.txt\n 1: NEW_rewrite_00"
+          },
+          {
+            "start_ms": 23.374,
+            "end_ms": 25.175,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 1 approximate:\nrewrite_00.txt\n 1: NEW_rewrite_00"
+          },
+          {
+            "start_ms": 45.492,
+            "end_ms": 47.04,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 1 approximate:\nrewrite_00.txt\n 1: NEW_rewrite_00"
+          },
+          {
+            "start_ms": 67.147,
+            "end_ms": 68.141,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_01.txt",
+                1,
+                "NEW_rewrite_01"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_01.txt\n 1: NEW_rewrite_01"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 2,
+        "expected": [
+          [
+            "rewrite_02.txt",
+            1,
+            "NEW_rewrite_02"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 2.621,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 2 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_00.txt\n 1: NEW_rewrite_00"
+          },
+          {
+            "start_ms": 23.014,
+            "end_ms": 25.144,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 2 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_00.txt\n 1: NEW_rewrite_00"
+          },
+          {
+            "start_ms": 45.432,
+            "end_ms": 47.349,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 2 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_00.txt\n 1: NEW_rewrite_00"
+          },
+          {
+            "start_ms": 67.592,
+            "end_ms": 68.749,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_02.txt",
+                1,
+                "NEW_rewrite_02"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_02.txt\n 1: NEW_rewrite_02"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 3,
+        "expected": [
+          [
+            "rewrite_03.txt",
+            1,
+            "NEW_rewrite_03"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 3.35,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 3 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_00.txt\n 1: NEW_rewrite_00"
+          },
+          {
+            "start_ms": 23.948,
+            "end_ms": 26.022,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 3 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_00.txt\n 1: NEW_rewrite_00"
+          },
+          {
+            "start_ms": 46.36,
+            "end_ms": 48.68,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 3 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_00.txt\n 1: NEW_rewrite_00"
+          },
+          {
+            "start_ms": 68.792,
+            "end_ms": 69.926,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_03.txt",
+                1,
+                "NEW_rewrite_03"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_03.txt\n 1: NEW_rewrite_03"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 4,
+        "expected": [
+          [
+            "rewrite_04.txt",
+            1,
+            "NEW_rewrite_04"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 3.042,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 4 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 23.174,
+            "end_ms": 25.317,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 4 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 45.369,
+            "end_ms": 47.442,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 4 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 67.669,
+            "end_ms": 69.005,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_04.txt",
+                1,
+                "NEW_rewrite_04"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_04.txt\n 1: NEW_rewrite_04"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 5,
+        "expected": [
+          [
+            "rewrite_05.txt",
+            1,
+            "NEW_rewrite_05"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 2.925,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 5 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 23.384,
+            "end_ms": 25.781,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 5 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 46.254,
+            "end_ms": 48.742,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 5 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 68.915,
+            "end_ms": 70.448,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_05.txt",
+                1,
+                "NEW_rewrite_05"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_05.txt\n 1: NEW_rewrite_05"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 6,
+        "expected": [
+          [
+            "rewrite_06.txt",
+            1,
+            "NEW_rewrite_06"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 3.984,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 6 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 24.051,
+            "end_ms": 26.751,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 6 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 46.886,
+            "end_ms": 49.42,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 6 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 69.538,
+            "end_ms": 71.142,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_06.txt",
+                1,
+                "NEW_rewrite_06"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_06.txt\n 1: NEW_rewrite_06"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 7,
+        "expected": [
+          [
+            "rewrite_07.txt",
+            1,
+            "NEW_rewrite_07"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 4.542,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 7 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 25.1,
+            "end_ms": 27.784,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 7 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 47.906,
+            "end_ms": 50.579,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 7 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 71.073,
+            "end_ms": 72.674,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_07.txt",
+                1,
+                "NEW_rewrite_07"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_07.txt\n 1: NEW_rewrite_07"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 8,
+        "expected": [
+          [
+            "rewrite_08.txt",
+            1,
+            "NEW_rewrite_08"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 4.483,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 8 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 24.768,
+            "end_ms": 27.467,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 8 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 47.777,
+            "end_ms": 50.573,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 8 approximate:\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02\nrewrite_03.txt\n 1: NEW_rewrite_03"
+          },
+          {
+            "start_ms": 70.791,
+            "end_ms": 72.891,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_08.txt",
+                1,
+                "NEW_rewrite_08"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_08.txt\n 1: NEW_rewrite_08"
+          }
+        ]
+      },
+      {
+        "operation": "rewrite",
+        "sample": 9,
+        "expected": [
+          [
+            "rewrite_09.txt",
+            1,
+            "NEW_rewrite_09"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 3.794,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 9 approximate:\nrewrite_08.txt\n 1: NEW_rewrite_08\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02"
+          },
+          {
+            "start_ms": 24.073,
+            "end_ms": 27.052,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 9 approximate:\nrewrite_08.txt\n 1: NEW_rewrite_08\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02"
+          },
+          {
+            "start_ms": 47.382,
+            "end_ms": 50.172,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 9 approximate:\nrewrite_08.txt\n 1: NEW_rewrite_08\nrewrite_01.txt\n 1: NEW_rewrite_01\nrewrite_02.txt\n 1: NEW_rewrite_02"
+          },
+          {
+            "start_ms": 70.393,
+            "end_ms": 71.988,
+            "correct": true,
+            "hits": [
+              [
+                "rewrite_09.txt",
+                1,
+                "NEW_rewrite_09"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rewrite_09.txt\n 1: NEW_rewrite_09"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 0,
+        "expected": [
+          [
+            "replace_00.txt",
+            1,
+            "NEW_replace_00"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.005,
+            "end_ms": 3.588,
+            "correct": true,
+            "hits": [
+              [
+                "replace_00.txt",
+                1,
+                "NEW_replace_00"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_00.txt\n 1: NEW_replace_00"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 1,
+        "expected": [
+          [
+            "replace_01.txt",
+            1,
+            "NEW_replace_01"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.004,
+            "end_ms": 4.087,
+            "correct": true,
+            "hits": [
+              [
+                "replace_01.txt",
+                1,
+                "NEW_replace_01"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_01.txt\n 1: NEW_replace_01"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 2,
+        "expected": [
+          [
+            "replace_02.txt",
+            1,
+            "NEW_replace_02"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.005,
+            "end_ms": 3.282,
+            "correct": true,
+            "hits": [
+              [
+                "replace_02.txt",
+                1,
+                "NEW_replace_02"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_02.txt\n 1: NEW_replace_02"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 3,
+        "expected": [
+          [
+            "replace_03.txt",
+            1,
+            "NEW_replace_03"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 3.536,
+            "correct": true,
+            "hits": [
+              [
+                "replace_03.txt",
+                1,
+                "NEW_replace_03"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_03.txt\n 1: NEW_replace_03"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 4,
+        "expected": [
+          [
+            "replace_04.txt",
+            1,
+            "NEW_replace_04"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.004,
+            "end_ms": 3.566,
+            "correct": true,
+            "hits": [
+              [
+                "replace_04.txt",
+                1,
+                "NEW_replace_04"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_04.txt\n 1: NEW_replace_04"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 5,
+        "expected": [
+          [
+            "replace_05.txt",
+            1,
+            "NEW_replace_05"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.004,
+            "end_ms": 4.057,
+            "correct": true,
+            "hits": [
+              [
+                "replace_05.txt",
+                1,
+                "NEW_replace_05"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_05.txt\n 1: NEW_replace_05"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 6,
+        "expected": [
+          [
+            "replace_06.txt",
+            1,
+            "NEW_replace_06"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 3.921,
+            "correct": true,
+            "hits": [
+              [
+                "replace_06.txt",
+                1,
+                "NEW_replace_06"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_06.txt\n 1: NEW_replace_06"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 7,
+        "expected": [
+          [
+            "replace_07.txt",
+            1,
+            "NEW_replace_07"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 3.736,
+            "correct": true,
+            "hits": [
+              [
+                "replace_07.txt",
+                1,
+                "NEW_replace_07"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_07.txt\n 1: NEW_replace_07"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 8,
+        "expected": [
+          [
+            "replace_08.txt",
+            1,
+            "NEW_replace_08"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 3.979,
+            "correct": true,
+            "hits": [
+              [
+                "replace_08.txt",
+                1,
+                "NEW_replace_08"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_08.txt\n 1: NEW_replace_08"
+          }
+        ]
+      },
+      {
+        "operation": "replace",
+        "sample": 9,
+        "expected": [
+          [
+            "replace_09.txt",
+            1,
+            "NEW_replace_09"
+          ]
+        ],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": {
+          "hits": [],
+          "error": false,
+          "approximate": false,
+          "valid_exact_response": true,
+          "no_exact_matches": true,
+          "no_matches": true,
+          "text": "0 matches."
+        },
+        "old_token_explicitly_absent": true,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 4.898,
+            "correct": true,
+            "hits": [
+              [
+                "replace_09.txt",
+                1,
+                "NEW_replace_09"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "replace_09.txt\n 1: NEW_replace_09"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 0,
+        "expected": [
+          [
+            "create_00.txt",
+            1,
+            "NEW_create_00"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 4.145,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          },
+          {
+            "start_ms": 24.646,
+            "end_ms": 29.031,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          },
+          {
+            "start_ms": 49.48,
+            "end_ms": 54.076,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          },
+          {
+            "start_ms": 74.337,
+            "end_ms": 78.823,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          },
+          {
+            "start_ms": 99.12,
+            "end_ms": 101.727,
+            "correct": true,
+            "hits": [
+              [
+                "create_00.txt",
+                1,
+                "NEW_create_00"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_00.txt\n 1: NEW_create_00"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 1,
+        "expected": [
+          [
+            "create_01.txt",
+            1,
+            "NEW_create_01"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 4.182,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 1 approximate:\ncreate_00.txt\n 1: NEW_create_00"
+          },
+          {
+            "start_ms": 24.625,
+            "end_ms": 28.951,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 1 approximate:\ncreate_00.txt\n 1: NEW_create_00"
+          },
+          {
+            "start_ms": 49.177,
+            "end_ms": 53.668,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 1 approximate:\ncreate_00.txt\n 1: NEW_create_00"
+          },
+          {
+            "start_ms": 73.753,
+            "end_ms": 76.38,
+            "correct": true,
+            "hits": [
+              [
+                "create_01.txt",
+                1,
+                "NEW_create_01"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_01.txt\n 1: NEW_create_01"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 2,
+        "expected": [
+          [
+            "create_02.txt",
+            1,
+            "NEW_create_02"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 4.065,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 2 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01"
+          },
+          {
+            "start_ms": 24.515,
+            "end_ms": 29.074,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 2 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01"
+          },
+          {
+            "start_ms": 49.65,
+            "end_ms": 54.18,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 2 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01"
+          },
+          {
+            "start_ms": 74.287,
+            "end_ms": 77.027,
+            "correct": true,
+            "hits": [
+              [
+                "create_02.txt",
+                1,
+                "NEW_create_02"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_02.txt\n 1: NEW_create_02"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 3,
+        "expected": [
+          [
+            "create_03.txt",
+            1,
+            "NEW_create_03"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 4.5,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 3 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 24.917,
+            "end_ms": 29.488,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 3 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 49.799,
+            "end_ms": 54.678,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 3 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 75.0,
+            "end_ms": 77.818,
+            "correct": true,
+            "hits": [
+              [
+                "create_03.txt",
+                1,
+                "NEW_create_03"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_03.txt\n 1: NEW_create_03"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 4,
+        "expected": [
+          [
+            "create_04.txt",
+            1,
+            "NEW_create_04"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 5.608,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 4 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 25.681,
+            "end_ms": 30.956,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 4 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 51.064,
+            "end_ms": 56.132,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 4 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 76.714,
+            "end_ms": 79.579,
+            "correct": true,
+            "hits": [
+              [
+                "create_04.txt",
+                1,
+                "NEW_create_04"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_04.txt\n 1: NEW_create_04"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 5,
+        "expected": [
+          [
+            "create_05.txt",
+            1,
+            "NEW_create_05"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 4.755,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 5 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 24.791,
+            "end_ms": 29.898,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 5 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 49.96,
+            "end_ms": 55.93,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 5 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 76.236,
+            "end_ms": 79.297,
+            "correct": true,
+            "hits": [
+              [
+                "create_05.txt",
+                1,
+                "NEW_create_05"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_05.txt\n 1: NEW_create_05"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 6,
+        "expected": [
+          [
+            "create_06.txt",
+            1,
+            "NEW_create_06"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 5.124,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 6 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 25.29,
+            "end_ms": 31.037,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 6 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 51.611,
+            "end_ms": 57.353,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 6 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 77.731,
+            "end_ms": 80.857,
+            "correct": true,
+            "hits": [
+              [
+                "create_06.txt",
+                1,
+                "NEW_create_06"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_06.txt\n 1: NEW_create_06"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 7,
+        "expected": [
+          [
+            "create_07.txt",
+            1,
+            "NEW_create_07"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.004,
+            "end_ms": 5.72,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 7 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 25.815,
+            "end_ms": 31.283,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 7 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 51.347,
+            "end_ms": 57.138,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 7 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 77.194,
+            "end_ms": 80.274,
+            "correct": true,
+            "hits": [
+              [
+                "create_07.txt",
+                1,
+                "NEW_create_07"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_07.txt\n 1: NEW_create_07"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 8,
+        "expected": [
+          [
+            "create_08.txt",
+            1,
+            "NEW_create_08"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 5.597,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 8 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 25.912,
+            "end_ms": 31.899,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 8 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 52.143,
+            "end_ms": 58.061,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 8 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 78.391,
+            "end_ms": 81.462,
+            "correct": true,
+            "hits": [
+              [
+                "create_08.txt",
+                1,
+                "NEW_create_08"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_08.txt\n 1: NEW_create_08"
+          }
+        ]
+      },
+      {
+        "operation": "create",
+        "sample": 9,
+        "expected": [
+          [
+            "create_09.txt",
+            1,
+            "NEW_create_09"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 4.868,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 9 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 24.946,
+            "end_ms": 30.889,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 9 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 51.213,
+            "end_ms": 57.304,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 9 approximate:\ncreate_00.txt\n 1: NEW_create_00\ncreate_01.txt\n 1: NEW_create_01\ncreate_02.txt\n 1: NEW_create_02"
+          },
+          {
+            "start_ms": 77.453,
+            "end_ms": 80.975,
+            "correct": true,
+            "hits": [
+              [
+                "create_09.txt",
+                1,
+                "NEW_create_09"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "create_09.txt\n 1: NEW_create_09"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 0,
+        "expected": [
+          [
+            "rename_00_renamed.txt",
+            1,
+            "OLD_rename_00"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 5.445,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          },
+          {
+            "start_ms": 25.7,
+            "end_ms": 32.305,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          },
+          {
+            "start_ms": 52.355,
+            "end_ms": 58.279,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          },
+          {
+            "start_ms": 78.411,
+            "end_ms": 81.803,
+            "correct": true,
+            "hits": [
+              [
+                "rename_00_renamed.txt",
+                1,
+                "OLD_rename_00"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_00_renamed.txt\n 1: OLD_rename_00"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 1,
+        "expected": [
+          [
+            "rename_01_renamed.txt",
+            1,
+            "OLD_rename_01"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 5.743,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 1 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00"
+          },
+          {
+            "start_ms": 25.851,
+            "end_ms": 32.288,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 1 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00"
+          },
+          {
+            "start_ms": 52.441,
+            "end_ms": 58.737,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 1 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00"
+          },
+          {
+            "start_ms": 79.148,
+            "end_ms": 82.943,
+            "correct": true,
+            "hits": [
+              [
+                "rename_01_renamed.txt",
+                1,
+                "OLD_rename_01"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_01_renamed.txt\n 1: OLD_rename_01"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 2,
+        "expected": [
+          [
+            "rename_02_renamed.txt",
+            1,
+            "OLD_rename_02"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 6.17,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 2 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01"
+          },
+          {
+            "start_ms": 26.609,
+            "end_ms": 32.735,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 2 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01"
+          },
+          {
+            "start_ms": 53.128,
+            "end_ms": 59.538,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 2 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01"
+          },
+          {
+            "start_ms": 79.754,
+            "end_ms": 83.703,
+            "correct": true,
+            "hits": [
+              [
+                "rename_02_renamed.txt",
+                1,
+                "OLD_rename_02"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_02_renamed.txt\n 1: OLD_rename_02"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 3,
+        "expected": [
+          [
+            "rename_03_renamed.txt",
+            1,
+            "OLD_rename_03"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 8.944,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 3 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01\nrename_02_renamed.txt\n 1: OLD_rename_02"
+          },
+          {
+            "start_ms": 29.057,
+            "end_ms": 37.67,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 3 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01\nrename_02_renamed.txt\n 1: OLD_rename_02"
+          },
+          {
+            "start_ms": 57.887,
+            "end_ms": 63.227,
+            "correct": true,
+            "hits": [
+              [
+                "rename_03_renamed.txt",
+                1,
+                "OLD_rename_03"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_03_renamed.txt\n 1: OLD_rename_03"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 4,
+        "expected": [
+          [
+            "rename_04_renamed.txt",
+            1,
+            "OLD_rename_04"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.004,
+            "end_ms": 9.099,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 4 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01\nrename_02_renamed.txt\n 1: OLD_rename_02"
+          },
+          {
+            "start_ms": 29.268,
+            "end_ms": 36.869,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 4 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01\nrename_02_renamed.txt\n 1: OLD_rename_02"
+          },
+          {
+            "start_ms": 57.108,
+            "end_ms": 61.056,
+            "correct": true,
+            "hits": [
+              [
+                "rename_04_renamed.txt",
+                1,
+                "OLD_rename_04"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_04_renamed.txt\n 1: OLD_rename_04"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 5,
+        "expected": [
+          [
+            "rename_05_renamed.txt",
+            1,
+            "OLD_rename_05"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 6.496,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 5 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01\nrename_02_renamed.txt\n 1: OLD_rename_02"
+          },
+          {
+            "start_ms": 26.753,
+            "end_ms": 33.208,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 5 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01\nrename_02_renamed.txt\n 1: OLD_rename_02"
+          },
+          {
+            "start_ms": 53.558,
+            "end_ms": 60.824,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 5 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01\nrename_02_renamed.txt\n 1: OLD_rename_02"
+          },
+          {
+            "start_ms": 81.299,
+            "end_ms": 84.867,
+            "correct": true,
+            "hits": [
+              [
+                "rename_05_renamed.txt",
+                1,
+                "OLD_rename_05"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_05_renamed.txt\n 1: OLD_rename_05"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 6,
+        "expected": [
+          [
+            "rename_06_renamed.txt",
+            1,
+            "OLD_rename_06"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 6.969,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 6 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01\nrename_02_renamed.txt\n 1: OLD_rename_02"
+          },
+          {
+            "start_ms": 27.213,
+            "end_ms": 34.669,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 6 approximate:\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01\nrename_02_renamed.txt\n 1: OLD_rename_02"
+          },
+          {
+            "start_ms": 55.13,
+            "end_ms": 58.837,
+            "correct": true,
+            "hits": [
+              [
+                "rename_06_renamed.txt",
+                1,
+                "OLD_rename_06"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_06_renamed.txt\n 1: OLD_rename_06"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 7,
+        "expected": [
+          [
+            "rename_07_renamed.txt",
+            1,
+            "OLD_rename_07"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.004,
+            "end_ms": 7.733,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 7 approximate:\nrename_06_renamed.txt\n 1: OLD_rename_06\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01"
+          },
+          {
+            "start_ms": 28.119,
+            "end_ms": 34.86,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 7 approximate:\nrename_06_renamed.txt\n 1: OLD_rename_06\nrename_00_renamed.txt\n 1: OLD_rename_00\nrename_01_renamed.txt\n 1: OLD_rename_01"
+          },
+          {
+            "start_ms": 55.186,
+            "end_ms": 59.007,
+            "correct": true,
+            "hits": [
+              [
+                "rename_07_renamed.txt",
+                1,
+                "OLD_rename_07"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_07_renamed.txt\n 1: OLD_rename_07"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 8,
+        "expected": [
+          [
+            "rename_08_renamed.txt",
+            1,
+            "OLD_rename_08"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 7.036,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 8 approximate:\nrename_06_renamed.txt\n 1: OLD_rename_06\nrename_07_renamed.txt\n 1: OLD_rename_07\nrename_00_renamed.txt\n 1: OLD_rename_00"
+          },
+          {
+            "start_ms": 27.265,
+            "end_ms": 34.709,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 8 approximate:\nrename_06_renamed.txt\n 1: OLD_rename_06\nrename_07_renamed.txt\n 1: OLD_rename_07\nrename_00_renamed.txt\n 1: OLD_rename_00"
+          },
+          {
+            "start_ms": 55.059,
+            "end_ms": 62.597,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 8 approximate:\nrename_06_renamed.txt\n 1: OLD_rename_06\nrename_07_renamed.txt\n 1: OLD_rename_07\nrename_00_renamed.txt\n 1: OLD_rename_00"
+          },
+          {
+            "start_ms": 83.11,
+            "end_ms": 87.372,
+            "correct": true,
+            "hits": [
+              [
+                "rename_08_renamed.txt",
+                1,
+                "OLD_rename_08"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_08_renamed.txt\n 1: OLD_rename_08"
+          }
+        ]
+      },
+      {
+        "operation": "rename",
+        "sample": 9,
+        "expected": [
+          [
+            "rename_09_renamed.txt",
+            1,
+            "OLD_rename_09"
+          ]
+        ],
+        "first_correct": false,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 8.349,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 9 approximate:\nrename_06_renamed.txt\n 1: OLD_rename_06\nrename_07_renamed.txt\n 1: OLD_rename_07\nrename_08_renamed.txt\n 1: OLD_rename_08"
+          },
+          {
+            "start_ms": 28.844,
+            "end_ms": 36.741,
+            "correct": false,
+            "hits": [],
+            "error": false,
+            "approximate": true,
+            "valid_exact_response": false,
+            "no_exact_matches": true,
+            "no_matches": false,
+            "text": "0 exact matches. 9 approximate:\nrename_06_renamed.txt\n 1: OLD_rename_06\nrename_07_renamed.txt\n 1: OLD_rename_07\nrename_08_renamed.txt\n 1: OLD_rename_08"
+          },
+          {
+            "start_ms": 57.102,
+            "end_ms": 61.767,
+            "correct": true,
+            "hits": [
+              [
+                "rename_09_renamed.txt",
+                1,
+                "OLD_rename_09"
+              ]
+            ],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": false,
+            "no_matches": false,
+            "text": "rename_09_renamed.txt\n 1: OLD_rename_09"
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 0,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 7.934,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 1,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 7.36,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 2,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.001,
+            "end_ms": 7.101,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 3,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 6.814,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 4,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 7.487,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 5,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 7.104,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 6,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 7.233,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 7,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 7.274,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 8,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.002,
+            "end_ms": 7.477,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          }
+        ]
+      },
+      {
+        "operation": "delete",
+        "sample": 9,
+        "expected": [],
+        "first_correct": true,
+        "recovered": true,
+        "old_token_check_after_polling": null,
+        "old_token_explicitly_absent": null,
+        "observations": [
+          {
+            "start_ms": 0.003,
+            "end_ms": 7.355,
+            "correct": true,
+            "hits": [],
+            "error": false,
+            "approximate": false,
+            "valid_exact_response": true,
+            "no_exact_matches": true,
+            "no_matches": true,
+            "text": "0 matches."
+          }
+        ]
+      }
+    ]
+  },
+  "negative_controls": {
+    "files": {
+      "hits": [],
+      "error": false,
+      "approximate": false,
+      "valid_exact_response": true,
+      "no_exact_matches": true,
+      "no_matches": true,
+      "text": "[no results]"
+    },
+    "fff": {
+      "hits": [],
+      "error": false,
+      "approximate": false,
+      "valid_exact_response": true,
+      "no_exact_matches": true,
+      "no_matches": true,
+      "text": "0 matches."
+    }
+  }
+}

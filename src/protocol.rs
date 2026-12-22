@@ -101,7 +101,7 @@ fn options(args: impl IntoIterator<Item = String>) -> Result<Option<Options>, St
 }
 
 fn instructions(root: &Root) -> String {
-    let mut text = "本地查询优先用 Files。read 合读文件、查 JSON、属性和 SHA256，find 列目录，grep 搜正文，git 合查状态、增删行数和提交。".to_owned();
+    let mut text = "本地查询优先用 Files。read 合读文件、查 JSON、属性和 SHA256。find 列目录，路径记不全时用 fuzzy。grep 用数组合搜多词，用 definitions 找声明候选，用 context 带回上下文。git 合查状态、增删行数和提交。".to_owned();
     if !root.read_only {
         text.push_str("edit 可校验匹配次数，write 支持新建和按版本覆盖。");
     }
@@ -838,8 +838,11 @@ mod tests {
         };
         for (tool, fields) in [
             ("read", &["files", "query", "out"][..]),
-            ("find", &["queries", "sort", "group_by"][..]),
-            ("grep", &["paths", "max_per_file", "then_read"][..]),
+            ("find", &["queries", "sort", "group_by", "fuzzy"][..]),
+            (
+                "grep",
+                &["paths", "max_per_file", "then_read", "definitions"][..],
+            ),
             ("git", &["status", "diff", "log"][..]),
             ("edit", &["edits", "files", "then_read"][..]),
             ("write", &["path", "rev"][..]),
@@ -893,6 +896,7 @@ mod tests {
             .find(|tool| tool["name"] == "find")
             .unwrap();
         let properties = &find["inputSchema"]["properties"];
+        assert_eq!(properties["fuzzy"]["type"], "string");
         assert_eq!(
             properties["hidden"]["oneOf"],
             json!([{"type":"boolean"},{"type":"string","enum":["windows"]}])
@@ -962,6 +966,12 @@ mod tests {
             }
             if name == "grep" {
                 assert_eq!(props["paths"]["type"], "array");
+                assert_eq!(props["definitions"]["type"], "boolean");
+                assert_eq!(props["pattern"]["oneOf"][0]["type"], "string");
+                assert_eq!(props["pattern"]["oneOf"][1]["items"]["type"], "string");
+                assert_eq!(props["context"]["oneOf"][0]["type"], "integer");
+                assert_eq!(props["context"]["oneOf"][1]["minItems"], 2);
+                assert_eq!(props["context"]["oneOf"][1]["maxItems"], 2);
                 assert_eq!(props["paths"]["minItems"], 1);
                 assert_eq!(props["paths"]["items"]["type"], "string");
                 assert_eq!(props["max_per_file"]["type"], "integer");

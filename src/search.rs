@@ -80,16 +80,17 @@ struct Grep {
     path: Option<String>,
     paths: Option<Vec<String>>,
     max_per_file: Option<usize>,
-    pattern: String,
+    pattern: GrepPattern,
     glob: Option<String>,
+    literal: Option<bool>,
     #[serde(default)]
-    literal: bool,
+    definitions: bool,
     #[serde(default)]
     ignore_case: bool,
     #[serde(default = "default_mode")]
     mode: String,
     #[serde(default)]
-    context: usize,
+    context: Context,
     #[serde(default)]
     hidden: bool,
     #[serde(default)]
@@ -99,6 +100,116 @@ struct Grep {
     #[serde(default = "default_limit")]
     limit: usize,
     encoding: Option<String>,
+}
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum GrepPattern {
+    One(String),
+    Many(Vec<String>),
+}
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum Context {
+    Both(usize),
+    Sides([usize; 2]),
+}
+impl Default for Context {
+    fn default() -> Self {
+        Self::Both(0)
+    }
+}
+impl Context {
+    fn sides(&self) -> (usize, usize) {
+        match *self {
+            Self::Both(n) => (n, n),
+            Self::Sides([before, after]) => (before, after),
+        }
+    }
+}
+
+struct SearchMatcher {
+    regex: regex::Regex,
+    definitions: bool,
+}
+impl SearchMatcher {
+    fn new(a: &Grep) -> Result<Self, String> {
+        let many = matches!(a.pattern, GrepPattern::Many(_));
+        if (many || a.definitions) && a.literal == Some(false) {
+            return Err("literal:false conflicts with pattern arrays or definitions; use a string pattern for regex search".into());
+        }
+        let names: &[String] = match &a.pattern {
+            GrepPattern::One(s) => std::slice::from_ref(s),
+            GrepPattern::Many(v) => v,
+        };
+        if names.is_empty() {
+            return Err("pattern array must be nonempty".into());
+        }
+        for name in names {
+            pattern_ok(name)?;
+            if (many || a.literal == Some(true) || a.definitions) && name.contains(['\r', '\n']) {
+                return Err("literal pattern must be within one line".into());
+            }
+        }
+        let escaped = if many || a.literal == Some(true) || a.definitions {
+            let mut result = String::new();
+            for (index, name) in names.iter().enumerate() {
+                if index > 0 {
+                    result.push('|');
+                }
+                result.push_str(&regex::escape(name));
+            }
+            Some(result)
+        } else {
+            None
+        };
+        let pattern = if a.definitions {
+            // Match complete identifiers only. This deliberately operates on one line
+            // and does not attempt to resolve symbols or track multiline syntax.
+            static IDENT: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+                regex::Regex::new(r"^[\p{XID_Start}_$][\p{XID_Continue}$]*$").unwrap()
+            });
+            if names.iter().any(|name| !IDENT.is_match(name)) {
+                return Err(
+                    "definitions requires literal identifier names, without paths or punctuation"
+                        .into(),
+                );
+            }
+            format!(r"^(?:{})$", escaped.as_deref().unwrap())
+        } else {
+            escaped.unwrap_or_else(|| names[0].clone())
+        };
+        let regex = RegexBuilder::new(&pattern)
+            .case_insensitive(a.ignore_case)
+            .size_limit(10 * 1024 * 1024)
+            .build()
+            .map_err(|_| "invalid or oversized regular expression")?;
+        Ok(Self {
+            regex,
+            definitions: a.definitions,
+        })
+    }
+    fn find(&self, text: &str) -> Option<usize> {
+        if self.definitions {
+            // Keep name extraction independent of the query, so a modifier cannot
+            // become a match just because the requested name looks like one.
+            const SYNTAX: &str = concat!(
+                r"^[\t ]*",
+                r"(?:(?:pub(?:\([^()\r\n]*\))?|export|default|declare|abstract|async|unsafe|const|static)[\t ]+)*",
+                r"(?:(?:let|static)[\t ]+(?:mut[\t ]+)?",
+                r"|(?:fn|struct|enum|trait|type|const|mod|union|def|class|interface|var)[\t ]+",
+                r"|macro_rules![\t ]*|function(?:[\t ]+|[\t ]*\*[\t ]*)",
+                r"|func(?:[\t ]*\([^()\r\n]*\))?[\t ]+)",
+                r"(?:r#)?(?P<name>[\p{XID_Start}_$][\p{XID_Continue}$]*)",
+            );
+            static DECLARATION: std::sync::LazyLock<regex::Regex> =
+                std::sync::LazyLock::new(|| regex::Regex::new(SYNTAX).unwrap());
+            let captures = DECLARATION.captures(text)?;
+            let name = captures.name("name")?;
+            self.regex.is_match(name.as_str()).then_some(name.start())
+        } else {
+            self.regex.find(text).map(|m| m.start())
+        }
+    }
 }
 fn validate_page(limit: usize) -> Result<(), String> {
     if limit == 0 {
@@ -859,13 +970,14 @@ fn emit(
 
 fn scan<R: BufRead>(
     mut reader: R,
-    re: &regex::Regex,
+    re: &SearchMatcher,
     a: &Grep,
     label: &str,
     page: &mut Page,
     cancel: &AtomicBool,
     warnings: &mut Warnings,
 ) -> Result<bool, String> {
+    let (before_context, after_context) = a.context.sides();
     let mut bytes = Vec::new();
     let mut prior: VecDeque<(usize, String, bool)> = VecDeque::new();
     let mut prior_bytes = 0usize;
@@ -901,7 +1013,7 @@ fn scan<R: BufRead>(
                 continue;
             }
         };
-        let hit = re.find(text).map(|m| m.start());
+        let hit = re.find(text);
         if a.max_per_file.is_some_and(|max| count >= max) {
             if after > 0 {
                 if !emit(page, label, number, text, None, false) {
@@ -944,7 +1056,7 @@ fn scan<R: BufRead>(
                 return Ok(false);
             }
             last_emitted = number;
-            after = a.context;
+            after = after_context;
         } else if matches!(a.mode.as_str(), "lines" | "grouped") && after > 0 {
             if !emit(page, label, number, text, None, false) {
                 return Ok(false);
@@ -952,8 +1064,8 @@ fn scan<R: BufRead>(
             last_emitted = number;
             after -= 1;
         }
-        if matches!(a.mode.as_str(), "lines" | "grouped") && a.context > 0 {
-            if prior.len() == a.context
+        if matches!(a.mode.as_str(), "lines" | "grouped") && before_context > 0 {
+            if prior.len() == before_context
                 && let Some((_, old, _)) = prior.pop_front()
             {
                 prior_bytes -= old.capacity() + std::mem::size_of::<(usize, String, bool)>();
@@ -980,7 +1092,7 @@ fn scan<R: BufRead>(
 
 fn scan_file(
     file: File,
-    re: &regex::Regex,
+    re: &SearchMatcher,
     a: &Grep,
     label: &str,
     page: &mut Page,
@@ -1086,9 +1198,16 @@ fn grep_page_with_walk(
     output: Output,
     shared_error: Option<&std::cell::Cell<bool>>,
 ) -> Result<(Page, Warnings), String> {
-    if ["glob", "encoding", "path", "paths", "max_per_file"]
-        .iter()
-        .any(|key| args.get(*key).is_some_and(Value::is_null))
+    if [
+        "glob",
+        "encoding",
+        "path",
+        "paths",
+        "max_per_file",
+        "literal",
+    ]
+    .iter()
+    .any(|key| args.get(*key).is_some_and(Value::is_null))
     {
         return Err("grep optional arguments cannot be null".into());
     }
@@ -1103,15 +1222,11 @@ fn grep_page_with_walk(
         return Err("max_per_file must be positive".into());
     }
     validate_page(a.limit)?;
-    pattern_ok(&a.pattern)?;
-    if a.literal && a.pattern.contains(['\r', '\n']) {
-        return Err("literal pattern must be within one line".into());
-    }
     if !matches!(a.mode.as_str(), "grouped" | "lines" | "files" | "count") {
         return Err("invalid mode".into());
     }
-    if a.context > 0 && !matches!(a.mode.as_str(), "grouped" | "lines") {
-        return Err("context requires lines mode".into());
+    if a.context.sides() != (0, 0) && !matches!(a.mode.as_str(), "grouped" | "lines") {
+        return Err("context requires grouped or lines mode".into());
     }
     if let Some(enc) = &a.encoding
         && !matches!(
@@ -1121,16 +1236,7 @@ fn grep_page_with_walk(
     {
         return Err("unsupported encoding".into());
     }
-    let pattern = if a.literal {
-        regex::escape(&a.pattern)
-    } else {
-        a.pattern.clone()
-    };
-    let re = RegexBuilder::new(&pattern)
-        .case_insensitive(a.ignore_case)
-        .size_limit(10 * 1024 * 1024)
-        .build()
-        .map_err(|_| "invalid or oversized regular expression")?;
+    let re = SearchMatcher::new(&a)?;
     let matcher = a.glob.as_deref().map(Matcher::new).transpose()?;
     let mut page = Page::for_output(a.offset, a.limit, output);
     page.grouped = a.mode == "grouped" && page.items.is_none();

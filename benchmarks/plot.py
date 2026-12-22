@@ -218,7 +218,129 @@ def render_agent(data):
     return ET.tostring(root, encoding="unicode")
 
 
+def render_search(data):
+    """Show paired search trials without hiding incomplete or incorrect results."""
+    tasks = ('search_calls', 'search_path', 'search_absent')
+    modes = ('baseline_files', 'files')
+    versions = data.get('versions', {})
+    records = {}
+    for r in data['results']:
+        key = r.get('task'), r.get('pair'), r.get('mode')
+        if (key[0] not in tasks or type(key[1]) is not int or key[1] < 1
+                or key[2] not in modes or key in records):
+            raise ValueError(f'Invalid search result: {key}')
+        records[key] = r
+    if not records:
+        raise ValueError('No search results')
+
+    def number(v):
+        return type(v) in (int, float) and math.isfinite(v) and v >= 0
+
+    def timing(r):
+        total, turn = r.get('start_to_completed_s'), r.get('turn_s')
+        timing_data = r.get('timing') or {}
+        segments = timing_data.get('segments')
+        keys = ('before_first_s', 'tool_union_s', 'between_tools_s', 'after_last_s')
+        if (not number(total) or not number(turn) or total < turn
+                or not isinstance(segments, dict) or timing_data.get('segment_missing')
+                or not all(number(segments.get(k)) for k in keys)):
+            return None
+        parts = [total - turn] + [segments[k] for k in keys]
+        # Each recorded duration is rounded to milliseconds by the runner.
+        return parts if abs(sum(parts) - total) <= 0.004 else None
+
+    rows = []
+    for task in tasks:
+        for pair in range(1, max(k[1] for k in records) + 1):
+            for mode in modes:
+                r = records.get((task, pair, mode))
+                rows.append((task, pair, mode, r, timing(r) if r else None))
+    totals = [r.get('start_to_completed_s') if number(r.get('start_to_completed_s'))
+              else r.get('exit_s') for _, _, _, r, _ in rows if r]
+    maximum = max((v for v in totals if number(v)), default=1) or 1
+    colors = ('#8250df', '#0969da', '#008779', '#bf8700', '#cf542c')
+    names = ('CLI startup', 'Before first tool', 'Tool time', 'Between calls', 'After last tool')
+    titles = {'search_calls': 'Find a declaration', 'search_path': 'Match name and status',
+              'search_absent': 'Check a missing symbol'}
+    height = 176 + len(rows) // 2 * 92 + 42
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '940',
+                              'height': str(height), 'viewBox': f'0 0 940 {height}',
+                              'role': 'img', 'aria-labelledby': 'title desc'})
+    element(root, 'title', id='title').text = 'From launching Codex to finishing a search'
+    element(root, 'desc', id='desc').text = 'Paired elapsed times in seconds. Tool time is the union of observed intervals.'
+    element(root, 'rect', width=940, height=height, fill='#ffffff')
+    g = element(root, 'g', font_family='Arial, Helvetica, sans-serif')
+    label(g, 32, 40, 'From launching Codex to finishing a search', 26, font_weight=700)
+    label(g, 32, 66, f"Codex CLI {versions.get('codex') or 'unknown'}  ·  {data.get('model', 'unknown')}  ·  Windows x64", 15, MUTED)
+    label(g, 32, 87, 'Each pair uses identical files and a fresh turn. The agent chooses its tools.', 14, MUTED)
+    for x, color, name in zip((32, 170, 326, 492, 662), colors, names):
+        element(g, 'rect', x=x, y=103, width=13, height=13, rx=2, fill=color)
+        label(g, x+20, 115, name, 14, MUTED)
+    left, span = 248, 432
+    for i in range(5):
+        x = left + span * i / 4
+        label(g, x, 153, f'{maximum * i / 4:.1f}s', 12, MUTED, text_anchor='middle')
+    label(g, 32, 153, 'Task / pair', 14, MUTED, font_weight=700)
+    label(g, 735, 153, 'Route / result', 14, MUTED, font_weight=700)
+    for index in range(0, len(rows), 2):
+        top = 166 + index // 2 * 92
+        task, pair = rows[index][:2]
+        element(g, 'rect', x=24, y=top, width=892, height=84, rx=6,
+                fill='#f6f8fa', stroke='#d0d7de')
+        label(g, 32, top+22, f'{titles[task]}  #{pair}', 15, font_weight=600)
+        for j, (_, _, mode, r, parts) in enumerate(rows[index:index+2]):
+            y = top + 30 + j * 25
+            label(g, 48, y+13, 'Files ' + (versions.get(mode) or 'unknown'), 14, MUTED)
+            if r is None:
+                label(g, left, y+13, 'Missing result', 13, '#a40e26')
+                continue
+            total = r.get('start_to_completed_s')
+            fallback = r.get('exit_s')
+            x = left
+            if parts is not None:
+                for duration, color in zip(parts, colors):
+                    width = span * duration / maximum
+                    element(g, 'rect', x=f'{x:.3f}', y=y+2, width=f'{width:.3f}', height=14, fill=color)
+                    x += width
+            else:
+                duration = total if number(total) else fallback
+                if number(duration):
+                    element(g, 'rect', x=left, y=y+2, width=f'{span * duration / maximum:.3f}',
+                            height=14, fill='#8c959f')
+                label(g, left+span+5, y+13, 'No split', 11, MUTED)
+            duration = total if number(total) else fallback
+            elapsed = f'{duration:.2f}s' if number(duration) else 'Time unknown'
+            route = r.get('path') or 'unknown'
+            route = {'shell': 'Shell', 'files': 'Files', 'shell+files': 'Shell + Files',
+                     'none': 'No tools'}.get(route, route)
+            flags = r.get('flags') or []
+            ok = r.get('correct') is True and not flags and parts is not None
+            if 'incomplete_turn' in flags or 'timeout' in flags:
+                status = 'Turn incomplete'
+            elif r.get('correct') is False:
+                status = 'Answer did not match'
+            elif r.get('correct') is not True:
+                status = 'Answer unverified'
+            elif 'tool_failure' in flags:
+                status = 'Correct after a tool error'
+            else:
+                status = 'Correct' if ok else 'Correct · see flags'
+            detail = element(g, 'g')
+            element(detail, 'title').text = ', '.join(map(str, flags)) or status
+            label(detail, 735, y+12, f'{route} · {elapsed}', 13, INK)
+            label(detail, 735, y+24, status, 11, '#1a7f37' if ok else '#a40e26')
+    note = 'Tool time counts overlapping calls once. Bars end at turn completion.'
+    if any(r and parts is None for _, _, _, r, parts in rows):
+        note += ' Gray shows total only, or time to exit for incomplete turns.'
+    label(g, 32, height-15, note, 13, MUTED)
+    return ET.tostring(root, encoding='unicode')
+
+
 def render(data):
+    if isinstance(data.get('results'), list) and any(
+            r.get('mode') == 'baseline_files' or str(r.get('task', '')).startswith('search_')
+            for r in data['results']):
+        return render_search(data)
     return render_agent(data) if isinstance(data.get("results"), list) else render_mcp(data)
 
 

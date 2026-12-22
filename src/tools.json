@@ -115,7 +115,7 @@
   },
   {
     "name": "find",
-    "description": "List a directory or search by glob. Newest files: {type:'file',sort:'modified',limit:5}. Use queries for multiple listings, group_by:'parent' + limit_per_group for each folder. out:stat metadata, names relative paths, summary count/bytes, data paths, ref snapshot. Or then_read:N lines per file.",
+    "description": "List directories or find files. Try {fuzzy:'fndeng'} for a partial path or {type:'file',sort:'modified',limit:5} for recent files. Use queries for multiple listings, group_by:'parent' with limit_per_group for each folder. Use then_read:N for the first N lines per file.",
     "annotations": {"readOnlyHint": true, "openWorldHint": false},
     "inputSchema": {
       "type": "object",
@@ -129,14 +129,20 @@
           "description": "Glob. Searches recursively for files unless depth or type overrides it. Use * for the whole tree.",
           "maxLength": 8192
         },
+        "fuzzy": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Match letters and digits in order, ignoring case and separators. Recurses and ranks by relevance unless depth or sort overrides it. Verify candidates by reading them."
+        },
         "type": {
           "type": "string",
+          "description": "Defaults to files for a glob, byte filters, size sort or a summary without fuzzy. Otherwise includes directories.",
           "enum": ["file", "dir", "any"]
         },
         "depth": {
           "type": "integer",
           "minimum": 1,
-          "description": "Maximum level. Direct children are 1. Without a glob, defaults to the first requested level."
+          "description": "Maximum level. Direct children are 1. Without pattern or fuzzy, defaults to the first requested level."
         },
         "min_depth": {"type": "integer", "minimum": 1},
         "exclude": {"type": "string", "description": "Glob to omit paths or directory trees."},
@@ -174,6 +180,7 @@
         },
         "out": {
           "type": "string",
+          "description": "data returns paths, stat adds metadata, names uses relative paths, summary counts entries and file bytes, ref saves one page.",
           "enum": ["data", "ref", "stat", "summary", "names"]
         },
         "queries": {
@@ -193,7 +200,7 @@
   },
   {
     "name": "grep",
-    "description": "Search lines by regex or literal. Use path or paths for multiple files/directories. max_per_file caps matching lines per file. limit applies to the whole page. In count mode at_limit or >= means a lower bound. out:data locations, ref snapshot, or then_read:N lines per hit. Check warnings and skipped_binary.",
+    "description": "Search path or paths. Use a regex, a literal, or an array of literal terms in one pass. definitions finds likely declarations. context:[0,3] includes the next three lines. max_per_file caps matching lines per file. limit caps the page. Counts marked >= or at_limit are lower bounds. out:data locations, ref snapshot, or then_read:N lines per hit. Check warnings and skipped_binary.",
     "annotations": {"readOnlyHint": true, "openWorldHint": false},
     "inputSchema": {
       "type": "object",
@@ -212,15 +219,23 @@
           "minimum": 1
         },
         "pattern": {
-          "type": "string",
-          "maxLength": 8192
+          "oneOf": [
+            {"type":"string","minLength":1,"maxLength":8192},
+            {"type":"array","minItems":1,"items":{"type":"string","minLength":1,"maxLength":8192}}
+          ],
+          "description": "A regex by default. Arrays match any literal term and emit each matching line once. Use separate requests for independent result limits."
+        },
+        "definitions": {
+          "type": "boolean",
+          "description": "Look for literal identifier names in common single-line declarations. These are candidates. Use a regular text search to check a miss or inspect references."
         },
         "glob": {
           "type": "string",
           "maxLength": 8192
         },
         "literal": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Use true for a literal string. Arrays and definitions imply true."
         },
         "ignore_case": {
           "type": "boolean"
@@ -235,8 +250,11 @@
           ]
         },
         "context": {
-          "type": "integer",
-          "minimum": 0
+          "oneOf": [
+            {"type":"integer","minimum":0},
+            {"type":"array","minItems":2,"maxItems":2,"items":{"type":"integer","minimum":0}}
+          ],
+          "description": "Lines on both sides, or [before,after]. Context rows count toward the page limit."
         },
         "hidden": {
           "type": "boolean"

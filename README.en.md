@@ -6,18 +6,18 @@
 
 Tracking down a failed build can mean finding the newest artifact in each folder, grouping log entries, reading the relevant code and checking recent Git changes. Codex Files brings these queries together in one local [MCP](https://modelcontextprotocol.io/) server. The Rust executable reads files on demand, without a background index or a separate runtime. Git summaries use your local Git. Keep using Codex's native `apply_patch` for edits and the terminal for builds and tests.
 
-| Windows x64 release | Measured on one machine |
+| Windows x64 release 1.11.0 | Measured on one machine |
 | --- | ---: |
-| Executable | **3.38 MiB** |
-| Working set after five workloads, including shared pages | **7.11 MiB** |
+| Executable | **3.41 MiB** |
+| Working set after five workloads, including shared pages | **7.12 MiB** |
 | Private committed memory at the same point | **1.11 MiB** |
-| From the client closing stdin to a clean exit | **7.07 ms** |
+| From the client closing stdin to a clean exit | **6.91 ms** |
 
-Memory and exit times are medians across [21 fresh processes](benchmarks/footprint-1.10.2.json). The two memory measures overlap. These snapshots do not measure peaks. A client can keep the connection open between turns.
+Memory and exit times are medians across [21 fresh processes](benchmarks/footprint-1.11.0.json). The two memory measures overlap. These snapshots do not measure peaks. A client can keep the connection open between turns.
 
 ## What changed for Codex?
 
-We ran six pairs of tasks with Codex CLI 0.179.0 and GPT-6 Luna. Both sides used automatic approval and ignored the user's configuration. One side added Files in read-only mode. The prompt and synthetic files were identical within each pair. The agent chose its own tools.
+We ran six pairs of tasks with Codex CLI 0.179.0 and GPT-6 Luna. Both sides used automatic approval and ignored the user's configuration. One side added Files 1.10.2 in read-only mode. The prompt and synthetic files were identical within each pair. The agent chose its own tools.
 
 **All 12 answers were correct.** Median time from CLI launch to turn completion was **13.43 s** with native tools and **10.22 s** with Files available. Both groups made eight calls in total. Shell calls fell from eight to three. The two log queries finished 6.03 s and 5.09 s sooner.
 
@@ -25,13 +25,19 @@ We ran six pairs of tasks with Codex CLI 0.179.0 and GPT-6 Luna. Both sides used
 
 In two of the six runs with Files available, the agent still chose the shell. One took 1.44 s longer than its native counterpart. This small sample includes model, network and approval time. Median input tokens and cached input tokens were higher with Files available. It cannot establish cost savings. [Per-run data](benchmarks/agent-1.10.2.json) · [Trial script](benchmarks/agent.py)
 
+**What about 1.11?** We compared 1.10.2 and 1.11.0 on six new pairs of search tasks. The older version scored 6/6 and the newer one 5/6. Total time rose from 103.34 s to 127.96 s even as the median fell. The [timeline](docs/search.svg) includes every run, including shell-only turns. [Results and limits](benchmarks/README.md#两版搜索实测)
+
 ## Try it in this repository
 
-Ask your agent which files implement and test `max_per_file`. A single `grep` call searches both directories and reads four lines starting at the first hit in each file.
+Ask where the two search entry points are declared and what each calls. A single `grep` looks for both names and brings back just the next two lines for each match.
 
 ```json
-{"paths":["src","qa"],"pattern":"max_per_file","literal":true,"max_per_file":1,"then_read":4}
+{"path":"src","pattern":["grep","grep_hits"],"definitions":true,"context":[0,2]}
 ```
+
+In this repository, both are in `src/search.rs`. Declaration matching uses common single-line forms. Confirm candidates in context and check a miss with a broader text search. An array matches any literal term and shares a page across terms. Check `next` before concluding a term was absent.
+
+For a partial filename, try `find` with `{"path":"src","fuzzy":"fndeng","pattern":"*.rs","limit":3}`. Inspect the leading candidate, `src/find_engine.rs`, before editing.
 
 To see the branch, short status, staged and unstaged line counts and three recent commit subjects, use `git` once.
 
@@ -42,8 +48,8 @@ To see the branch, short status, staged and unstaged line counts and three recen
 | Tool | What it can return in one call |
 | --- | --- |
 | `read` | Whole documents and disjoint 1-based inclusive ranges. Also supports metadata, SHA256 and queries over JSON or JSONL. |
-| `find` | Multiple directory listings, counts by extension or the newest files in each folder. |
-| `grep` | Regex or literal matches across files and folders, with per-file limits and optional follow-up reads. |
+| `find` | Rank partial paths, batch directory listings or get each folder’s newest files. |
+| `grep` | Search multiple roots, combine literal terms or locate likely declarations. Request the context you need on either side. |
 | `git` | Status, diff statistics and recent commit subjects. Inspect full patches and submodule contents with native Git. |
 | `edit` | Exact replacements with match counts and optional revision checks. Multi-file saves commit one path at a time. Check the receipt before retrying. |
 | `write` | Create a new file, or replace an existing one with its current `rev`. |
@@ -88,9 +94,11 @@ Files fits repeated queries across code, artifacts, logs and Git on Windows. For
 | Commands and file transfers across machines | [Fastctx 1.x preview](https://github.com/yc-duan/fastctx/blob/v1.0.1-beta.35/README.md) |
 | Detailed control over command-line search | [ripgrep](https://github.com/BurntSushi/ripgrep) |
 
+When you know both the filename pattern and the text to look for, pass a `glob` to `grep`. The [settlement example](benchmarks/README.md#九次调用花在哪里) takes one query. For repeated full-tree searches, try an index. In a synthetic repository of 2,500 files, a warm search for a rare term took a median 1.80 ms with FFF and 293.57 ms with Files. A separate test checked when newly written files appeared in results. [Search comparisons](benchmarks/README.md#仓库大小和写入时机)
+
 ## Install
 
-Download the [Windows x64 zip](https://github.com/pieable/codex-file-tools/releases/latest) and verify the SHA256 listed on the release. Extract the files to a permanent folder. Run `codex-files.exe --version` to confirm version 1.10.2. In [Codex's configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli), add or update this entry in `~/.codex/config.toml` with the actual path.
+Download the [Windows x64 zip](https://github.com/pieable/codex-file-tools/releases/latest) and verify the SHA256 listed on the release. Extract the files to a permanent folder. Run `codex-files.exe --version` to confirm version 1.11.0. In [Codex's configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli), add or update this entry in `~/.codex/config.toml` with the actual path.
 
 ```toml
 [mcp_servers.files]

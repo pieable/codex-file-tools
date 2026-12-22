@@ -1,0 +1,1528 @@
+{
+  "model": "gpt-6-luna",
+  "versions": {
+    "codex": "0.179.0",
+    "files": "1.11.0",
+    "baseline_files": "1.10.2"
+  },
+  "results": [
+    {
+      "task": "search_calls",
+      "pair": 1,
+      "seed": 20261219,
+      "mode": "baseline_files",
+      "correct": true,
+      "flags": [
+        "tool_failure"
+      ],
+      "path": "shell",
+      "calls": {
+        "shell": 5,
+        "files": 0,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 12.411,
+      "timing": {
+        "tools": [
+          {
+            "call": 1,
+            "tool": "shell",
+            "start_s": 2.894,
+            "end_s": 4.889,
+            "outcome": "returned",
+            "duration_s": 1.995
+          },
+          {
+            "call": 2,
+            "tool": "shell",
+            "start_s": 6.9,
+            "end_s": 9.433,
+            "outcome": "failed",
+            "duration_s": 2.534
+          },
+          {
+            "call": 3,
+            "tool": "shell",
+            "start_s": 11.176,
+            "end_s": 13.206,
+            "outcome": "returned",
+            "duration_s": 2.03
+          },
+          {
+            "call": 4,
+            "tool": "shell",
+            "start_s": 15.058,
+            "end_s": 18.208,
+            "outcome": "returned",
+            "duration_s": 3.15
+          },
+          {
+            "call": 5,
+            "tool": "shell",
+            "start_s": 20.095,
+            "end_s": 22.797,
+            "outcome": "returned",
+            "duration_s": 2.703
+          }
+        ],
+        "outer": [
+          {
+            "event": "item.started",
+            "at_s": 2.828
+          },
+          {
+            "event": "item.completed",
+            "at_s": 4.889
+          },
+          {
+            "event": "item.started",
+            "at_s": 6.877
+          },
+          {
+            "event": "item.completed",
+            "at_s": 9.434
+          },
+          {
+            "event": "item.started",
+            "at_s": 11.168
+          },
+          {
+            "event": "item.completed",
+            "at_s": 13.207
+          },
+          {
+            "event": "item.started",
+            "at_s": 15.051
+          },
+          {
+            "event": "item.completed",
+            "at_s": 18.208
+          },
+          {
+            "event": "item.started",
+            "at_s": 20.088
+          },
+          {
+            "event": "item.completed",
+            "at_s": 22.798
+          }
+        ],
+        "segments": {
+          "before_first_s": 2.894,
+          "tool_union_s": 12.411,
+          "between_tools_s": 7.492,
+          "after_last_s": 1.271
+        },
+        "segment_missing": []
+      },
+      "start_to_completed_s": 25.5,
+      "turn_s": 24.068,
+      "first_tool_s": 4.326,
+      "turn_to_first_outer_tool_s": 2.828,
+      "tool_output_utf8_bytes": 7107,
+      "exit_s": 31.775,
+      "usage": {
+        "input_tokens": 99711,
+        "cached_input_tokens": 81008,
+        "output_tokens": 234,
+        "reasoning_output_tokens": 22
+      }
+    },
+    {
+      "task": "search_calls",
+      "pair": 1,
+      "seed": 20261219,
+      "mode": "files",
+      "correct": true,
+      "flags": [],
+      "path": "shell",
+      "calls": {
+        "shell": 4,
+        "files": 0,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 9.584,
+      "timing": {
+        "tools": [
+          {
+            "call": 1,
+            "tool": "shell",
+            "start_s": 3.269,
+            "end_s": 5.95,
+            "outcome": "returned",
+            "duration_s": 2.68
+          },
+          {
+            "call": 2,
+            "tool": "shell",
+            "start_s": 7.694,
+            "end_s": 9.71,
+            "outcome": "returned",
+            "duration_s": 2.016
+          },
+          {
+            "call": 3,
+            "tool": "shell",
+            "start_s": 11.788,
+            "end_s": 14.31,
+            "outcome": "returned",
+            "duration_s": 2.523
+          },
+          {
+            "call": 4,
+            "tool": "shell",
+            "start_s": 15.907,
+            "end_s": 18.272,
+            "outcome": "returned",
+            "duration_s": 2.365
+          }
+        ],
+        "outer": [
+          {
+            "event": "item.started",
+            "at_s": 3.2
+          },
+          {
+            "event": "item.completed",
+            "at_s": 5.95
+          },
+          {
+            "event": "item.started",
+            "at_s": 7.689
+          },
+          {
+            "event": "item.completed",
+            "at_s": 9.711
+          },
+          {
+            "event": "item.started",
+            "at_s": 11.783
+          },
+          {
+            "event": "item.completed",
+            "at_s": 14.311
+          },
+          {
+            "event": "item.started",
+            "at_s": 15.902
+          },
+          {
+            "event": "item.completed",
+            "at_s": 18.272
+          }
+        ],
+        "segments": {
+          "before_first_s": 3.269,
+          "tool_union_s": 9.584,
+          "between_tools_s": 5.418,
+          "after_last_s": 1.27
+        },
+        "segment_missing": []
+      },
+      "start_to_completed_s": 20.899,
+      "turn_s": 19.541,
+      "first_tool_s": 4.627,
+      "turn_to_first_outer_tool_s": 3.2,
+      "tool_output_utf8_bytes": 3400,
+      "exit_s": 26.322,
+      "usage": {
+        "input_tokens": 78792,
+        "cached_input_tokens": 61986,
+        "output_tokens": 226,
+        "reasoning_output_tokens": 30
+      }
+    },
+    {
+      "task": "search_calls",
+      "pair": 2,
+      "seed": 20261220,
+      "mode": "files",
+      "correct": true,
+      "flags": [],
+      "path": "files",
+      "calls": {
+        "shell": 0,
+        "files": 2,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 0.019,
+      "timing": {
+        "tools": [
+          {
+            "call": 1,
+            "tool": "files",
+            "start_s": 5.088,
+            "end_s": 5.097,
+            "outcome": "returned",
+            "shape": {
+              "operation": "grep",
+              "multi_terms": "no",
+              "multi_paths": "no",
+              "definitions": "no",
+              "context": "symmetric",
+              "then_read": "no"
+            },
+            "duration_s": 0.009
+          },
+          {
+            "call": 2,
+            "tool": "files",
+            "start_s": 7.069,
+            "end_s": 7.079,
+            "outcome": "returned",
+            "shape": {
+              "operation": "grep",
+              "multi_terms": "no",
+              "multi_paths": "no",
+              "definitions": "yes",
+              "context": "symmetric",
+              "then_read": "no"
+            },
+            "duration_s": 0.01
+          }
+        ],
+        "outer": [
+          {
+            "event": "item.started",
+            "at_s": 3.172
+          },
+          {
+            "event": "item.completed",
+            "at_s": 3.235
+          },
+          {
+            "event": "item.started",
+            "at_s": 5.069
+          },
+          {
+            "event": "item.completed",
+            "at_s": 5.107
+          },
+          {
+            "event": "item.started",
+            "at_s": 7.065
+          },
+          {
+            "event": "item.completed",
+            "at_s": 7.099
+          }
+        ],
+        "segments": {
+          "before_first_s": 5.088,
+          "tool_union_s": 0.019,
+          "between_tools_s": 1.972,
+          "after_last_s": 1.727
+        },
+        "segment_missing": []
+      },
+      "start_to_completed_s": 10.474,
+      "turn_s": 8.806,
+      "first_tool_s": 6.756,
+      "turn_to_first_outer_tool_s": 3.172,
+      "tool_output_utf8_bytes": 3110,
+      "exit_s": 14.09,
+      "usage": {
+        "input_tokens": 70352,
+        "cached_input_tokens": 51621,
+        "output_tokens": 155,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task": "search_calls",
+      "pair": 2,
+      "seed": 20261220,
+      "mode": "baseline_files",
+      "correct": true,
+      "flags": [],
+      "path": "files",
+      "calls": {
+        "shell": 0,
+        "files": 2,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 0.023,
+      "timing": {
+        "tools": [
+          {
+            "call": 1,
+            "tool": "files",
+            "start_s": 5.339,
+            "end_s": 5.348,
+            "outcome": "returned",
+            "shape": {
+              "operation": "grep",
+              "multi_terms": "no",
+              "multi_paths": "no",
+              "definitions": "no",
+              "context": "symmetric",
+              "then_read": "no"
+            },
+            "duration_s": 0.009
+          },
+          {
+            "call": 2,
+            "tool": "files",
+            "start_s": 6.84,
+            "end_s": 6.854,
+            "outcome": "returned",
+            "shape": {
+              "operation": "grep",
+              "multi_terms": "no",
+              "multi_paths": "no",
+              "definitions": "no",
+              "context": "symmetric",
+              "then_read": "no"
+            },
+            "duration_s": 0.014
+          }
+        ],
+        "outer": [
+          {
+            "event": "item.started",
+            "at_s": 3.393
+          },
+          {
+            "event": "item.completed",
+            "at_s": 3.497
+          },
+          {
+            "event": "item.started",
+            "at_s": 5.317
+          },
+          {
+            "event": "item.completed",
+            "at_s": 5.363
+          },
+          {
+            "event": "item.started",
+            "at_s": 6.835
+          },
+          {
+            "event": "item.completed",
+            "at_s": 6.855
+          }
+        ],
+        "segments": {
+          "before_first_s": 5.339,
+          "tool_union_s": 0.023,
+          "between_tools_s": 1.492,
+          "after_last_s": 1.492
+        },
+        "segment_missing": []
+      },
+      "start_to_completed_s": 9.672,
+      "turn_s": 8.346,
+      "first_tool_s": 6.665,
+      "turn_to_first_outer_tool_s": 3.393,
+      "tool_output_utf8_bytes": 3217,
+      "exit_s": 12.678,
+      "usage": {
+        "input_tokens": 68448,
+        "cached_input_tokens": 50047,
+        "output_tokens": 166,
+        "reasoning_output_tokens": 9
+      }
+    },
+    {
+      "task": "search_path",
+      "pair": 1,
+      "seed": 20361219,
+      "mode": "baseline_files",
+      "correct": true,
+      "flags": [],
+      "path": "files",
+      "calls": {
+        "shell": 0,
+        "files": 7,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 0.037,
+      "timing": {
+        "tools": [
+          {
+            "call": 1,
+            "tool": "files",
+            "start_s": 4.886,
+            "end_s": 4.889,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.003
+          },
+          {
+            "call": 2,
+            "tool": "files",
+            "start_s": 8.213,
+            "end_s": 8.216,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.002
+          },
+          {
+            "call": 3,
+            "tool": "files",
+            "start_s": 10.706,
+            "end_s": 10.71,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.004
+          },
+          {
+            "call": 4,
+            "tool": "files",
+            "start_s": 13.713,
+            "end_s": 13.718,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.005
+          },
+          {
+            "call": 5,
+            "tool": "files",
+            "start_s": 15.979,
+            "end_s": 15.984,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.005
+          },
+          {
+            "call": 6,
+            "tool": "files",
+            "start_s": 18.862,
+            "end_s": 18.87,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.007
+          },
+          {
+            "call": 7,
+            "tool": "files",
+            "start_s": 18.871,
+            "end_s": 18.88,
+            "outcome": "returned",
+            "shape": {
+              "operation": "read",
+              "array": "yes"
+            },
+            "duration_s": 0.009
+          }
+        ],
+        "outer": [
+          {
+            "event": "item.started",
+            "at_s": 3.033
+          },
+          {
+            "event": "item.completed",
+            "at_s": 3.115
+          },
+          {
+            "event": "item.started",
+            "at_s": 4.855
+          },
+          {
+            "event": "item.completed",
+            "at_s": 5.537
+          },
+          {
+            "event": "item.started",
+            "at_s": 8.209
+          },
+          {
+            "event": "item.completed",
+            "at_s": 8.222
+          },
+          {
+            "event": "item.started",
+            "at_s": 10.702
+          },
+          {
+            "event": "item.completed",
+            "at_s": 10.738
+          },
+          {
+            "event": "item.started",
+            "at_s": 13.708
+          },
+          {
+            "event": "item.completed",
+            "at_s": 13.727
+          },
+          {
+            "event": "item.started",
+            "at_s": 15.975
+          },
+          {
+            "event": "item.completed",
+            "at_s": 15.993
+          },
+          {
+            "event": "item.started",
+            "at_s": 18.858
+          },
+          {
+            "event": "item.completed",
+            "at_s": 18.893
+          }
+        ],
+        "segments": {
+          "before_first_s": 4.886,
+          "tool_union_s": 0.037,
+          "between_tools_s": 13.957,
+          "after_last_s": 1.65
+        },
+        "segment_missing": []
+      },
+      "start_to_completed_s": 22.135,
+      "turn_s": 20.529,
+      "first_tool_s": 6.491,
+      "turn_to_first_outer_tool_s": 3.033,
+      "tool_output_utf8_bytes": 4059,
+      "exit_s": 25.149,
+      "usage": {
+        "input_tokens": 143486,
+        "cached_input_tokens": 132244,
+        "output_tokens": 544,
+        "reasoning_output_tokens": 45
+      }
+    },
+    {
+      "task": "search_path",
+      "pair": 1,
+      "seed": 20361219,
+      "mode": "files",
+      "correct": true,
+      "flags": [],
+      "path": "shell+files",
+      "calls": {
+        "shell": 2,
+        "files": 5,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 8.695,
+      "timing": {
+        "tools": [
+          {
+            "call": 1,
+            "tool": "files",
+            "start_s": 5.962,
+            "end_s": 5.968,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.006
+          },
+          {
+            "call": 2,
+            "tool": "files",
+            "start_s": 8.984,
+            "end_s": 8.987,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.003
+          },
+          {
+            "call": 3,
+            "tool": "shell",
+            "start_s": 12.026,
+            "end_s": 15.157,
+            "outcome": "returned",
+            "duration_s": 3.131
+          },
+          {
+            "call": 4,
+            "tool": "shell",
+            "start_s": 16.883,
+            "end_s": 22.4,
+            "outcome": "returned",
+            "duration_s": 5.518
+          },
+          {
+            "call": 5,
+            "tool": "files",
+            "start_s": 24.352,
+            "end_s": 24.367,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.015
+          },
+          {
+            "call": 6,
+            "tool": "files",
+            "start_s": 27.028,
+            "end_s": 27.041,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.013
+          },
+          {
+            "call": 7,
+            "tool": "files",
+            "start_s": 27.042,
+            "end_s": 27.051,
+            "outcome": "returned",
+            "shape": {
+              "operation": "read",
+              "array": "yes"
+            },
+            "duration_s": 0.009
+          }
+        ],
+        "outer": [
+          {
+            "event": "item.started",
+            "at_s": 3.995
+          },
+          {
+            "event": "item.completed",
+            "at_s": 4.073
+          },
+          {
+            "event": "item.started",
+            "at_s": 5.959
+          },
+          {
+            "event": "item.completed",
+            "at_s": 5.995
+          },
+          {
+            "event": "item.started",
+            "at_s": 8.981
+          },
+          {
+            "event": "item.completed",
+            "at_s": 8.988
+          },
+          {
+            "event": "item.started",
+            "at_s": 12.016
+          },
+          {
+            "event": "item.completed",
+            "at_s": 15.157
+          },
+          {
+            "event": "item.started",
+            "at_s": 16.877
+          },
+          {
+            "event": "item.completed",
+            "at_s": 22.401
+          },
+          {
+            "event": "item.started",
+            "at_s": 24.347
+          },
+          {
+            "event": "item.completed",
+            "at_s": 24.429
+          },
+          {
+            "event": "item.started",
+            "at_s": 27.025
+          },
+          {
+            "event": "item.completed",
+            "at_s": 27.077
+          }
+        ],
+        "segments": {
+          "before_first_s": 5.962,
+          "tool_union_s": 8.695,
+          "between_tools_s": 12.394,
+          "after_last_s": 2.569
+        },
+        "segment_missing": []
+      },
+      "start_to_completed_s": 31.064,
+      "turn_s": 29.62,
+      "first_tool_s": 7.407,
+      "turn_to_first_outer_tool_s": 3.995,
+      "tool_output_utf8_bytes": 4142,
+      "exit_s": 34.095,
+      "usage": {
+        "input_tokens": 143835,
+        "cached_input_tokens": 123659,
+        "output_tokens": 428,
+        "reasoning_output_tokens": 48
+      }
+    },
+    {
+      "task": "search_path",
+      "pair": 2,
+      "seed": 20361220,
+      "mode": "files",
+      "correct": false,
+      "flags": [
+        "wrong_answer"
+      ],
+      "path": "shell+files",
+      "calls": {
+        "shell": 4,
+        "files": 5,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 17.778,
+      "timing": {
+        "tools": [
+          {
+            "call": 1,
+            "tool": "files",
+            "start_s": 8.787,
+            "end_s": 8.79,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.003
+          },
+          {
+            "call": 2,
+            "tool": "files",
+            "start_s": 11.056,
+            "end_s": 11.059,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.003
+          },
+          {
+            "call": 3,
+            "tool": "shell",
+            "start_s": 12.972,
+            "end_s": 15.618,
+            "outcome": "returned",
+            "duration_s": 2.645
+          },
+          {
+            "call": 4,
+            "tool": "shell",
+            "start_s": 17.265,
+            "end_s": 23.764,
+            "outcome": "returned",
+            "duration_s": 6.499
+          },
+          {
+            "call": 5,
+            "tool": "shell",
+            "start_s": 26.533,
+            "end_s": 29.921,
+            "outcome": "returned",
+            "duration_s": 3.388
+          },
+          {
+            "call": 6,
+            "tool": "shell",
+            "start_s": 32.027,
+            "end_s": 37.229,
+            "outcome": "returned",
+            "duration_s": 5.202
+          },
+          {
+            "call": 7,
+            "tool": "files",
+            "start_s": 39.83,
+            "end_s": 39.842,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.013
+          },
+          {
+            "call": 8,
+            "tool": "files",
+            "start_s": 42.875,
+            "end_s": 42.89,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.015
+          },
+          {
+            "call": 9,
+            "tool": "files",
+            "start_s": 42.891,
+            "end_s": 42.902,
+            "outcome": "returned",
+            "shape": {
+              "operation": "read",
+              "array": "yes"
+            },
+            "duration_s": 0.011
+          }
+        ],
+        "outer": [
+          {
+            "event": "item.started",
+            "at_s": 4.685
+          },
+          {
+            "event": "item.completed",
+            "at_s": 4.763
+          },
+          {
+            "event": "item.started",
+            "at_s": 8.783
+          },
+          {
+            "event": "item.completed",
+            "at_s": 8.811
+          },
+          {
+            "event": "item.started",
+            "at_s": 11.051
+          },
+          {
+            "event": "item.completed",
+            "at_s": 11.111
+          },
+          {
+            "event": "item.started",
+            "at_s": 12.961
+          },
+          {
+            "event": "item.completed",
+            "at_s": 15.618
+          },
+          {
+            "event": "item.started",
+            "at_s": 17.258
+          },
+          {
+            "event": "item.completed",
+            "at_s": 23.765
+          },
+          {
+            "event": "item.started",
+            "at_s": 26.528
+          },
+          {
+            "event": "item.completed",
+            "at_s": 29.922
+          },
+          {
+            "event": "item.started",
+            "at_s": 32.021
+          },
+          {
+            "event": "item.completed",
+            "at_s": 37.23
+          },
+          {
+            "event": "item.started",
+            "at_s": 39.826
+          },
+          {
+            "event": "item.completed",
+            "at_s": 39.843
+          },
+          {
+            "event": "item.started",
+            "at_s": 42.87
+          },
+          {
+            "event": "item.completed",
+            "at_s": 42.903
+          }
+        ],
+        "segments": {
+          "before_first_s": 8.787,
+          "tool_union_s": 17.778,
+          "between_tools_s": 16.337,
+          "after_last_s": 1.123
+        },
+        "segment_missing": []
+      },
+      "start_to_completed_s": 45.383,
+      "turn_s": 44.025,
+      "first_tool_s": 10.145,
+      "turn_to_first_outer_tool_s": 4.685,
+      "tool_output_utf8_bytes": 5483,
+      "exit_s": 48.865,
+      "usage": {
+        "input_tokens": 183012,
+        "cached_input_tokens": 171337,
+        "output_tokens": 636,
+        "reasoning_output_tokens": 136
+      }
+    },
+    {
+      "task": "search_path",
+      "pair": 2,
+      "seed": 20361220,
+      "mode": "baseline_files",
+      "correct": true,
+      "flags": [],
+      "path": "shell+files",
+      "calls": {
+        "shell": 3,
+        "files": 4,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 7.201,
+      "timing": {
+        "tools": [
+          {
+            "call": 1,
+            "tool": "files",
+            "start_s": 4.521,
+            "end_s": 4.527,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.005
+          },
+          {
+            "call": 2,
+            "tool": "shell",
+            "start_s": 6.191,
+            "end_s": 9.208,
+            "outcome": "returned",
+            "duration_s": 3.017
+          },
+          {
+            "call": 3,
+            "tool": "shell",
+            "start_s": 11.271,
+            "end_s": 13.309,
+            "outcome": "returned",
+            "duration_s": 2.039
+          },
+          {
+            "call": 4,
+            "tool": "shell",
+            "start_s": 14.765,
+            "end_s": 16.882,
+            "outcome": "returned",
+            "duration_s": 2.117
+          },
+          {
+            "call": 5,
+            "tool": "files",
+            "start_s": 19.353,
+            "end_s": 19.361,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.008
+          },
+          {
+            "call": 6,
+            "tool": "files",
+            "start_s": 22.413,
+            "end_s": 22.419,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.007
+          },
+          {
+            "call": 7,
+            "tool": "files",
+            "start_s": 22.421,
+            "end_s": 22.429,
+            "outcome": "returned",
+            "shape": {
+              "operation": "read",
+              "array": "yes"
+            },
+            "duration_s": 0.009
+          }
+        ],
+        "outer": [
+          {
+            "event": "item.started",
+            "at_s": 3.068
+          },
+          {
+            "event": "item.completed",
+            "at_s": 3.139
+          },
+          {
+            "event": "item.started",
+            "at_s": 4.495
+          },
+          {
+            "event": "item.completed",
+            "at_s": 4.527
+          },
+          {
+            "event": "item.started",
+            "at_s": 6.18
+          },
+          {
+            "event": "item.completed",
+            "at_s": 9.208
+          },
+          {
+            "event": "item.started",
+            "at_s": 11.265
+          },
+          {
+            "event": "item.completed",
+            "at_s": 13.31
+          },
+          {
+            "event": "item.started",
+            "at_s": 14.76
+          },
+          {
+            "event": "item.completed",
+            "at_s": 16.883
+          },
+          {
+            "event": "item.started",
+            "at_s": 19.349
+          },
+          {
+            "event": "item.completed",
+            "at_s": 19.366
+          },
+          {
+            "event": "item.started",
+            "at_s": 22.408
+          },
+          {
+            "event": "item.completed",
+            "at_s": 22.437
+          }
+        ],
+        "segments": {
+          "before_first_s": 4.521,
+          "tool_union_s": 7.201,
+          "between_tools_s": 10.707,
+          "after_last_s": 1.337
+        },
+        "segment_missing": []
+      },
+      "start_to_completed_s": 25.459,
+      "turn_s": 23.767,
+      "first_tool_s": 6.213,
+      "turn_to_first_outer_tool_s": 3.068,
+      "tool_output_utf8_bytes": 4267,
+      "exit_s": 28.571,
+      "usage": {
+        "input_tokens": 142102,
+        "cached_input_tokens": 131434,
+        "output_tokens": 414,
+        "reasoning_output_tokens": 62
+      }
+    },
+    {
+      "task": "search_absent",
+      "pair": 1,
+      "seed": 20461219,
+      "mode": "baseline_files",
+      "correct": true,
+      "flags": [],
+      "path": "files",
+      "calls": {
+        "shell": 0,
+        "files": 1,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 0.004,
+      "timing": {
+        "tools": [
+          {
+            "call": 1,
+            "tool": "files",
+            "start_s": 5.73,
+            "end_s": 5.734,
+            "outcome": "returned",
+            "shape": {
+              "operation": "grep",
+              "multi_terms": "no",
+              "multi_paths": "no",
+              "definitions": "no",
+              "context": "symmetric",
+              "then_read": "no"
+            },
+            "duration_s": 0.004
+          }
+        ],
+        "outer": [
+          {
+            "event": "item.started",
+            "at_s": 3.823
+          },
+          {
+            "event": "item.completed",
+            "at_s": 3.89
+          },
+          {
+            "event": "item.started",
+            "at_s": 5.706
+          },
+          {
+            "event": "item.completed",
+            "at_s": 5.734
+          }
+        ],
+        "segments": {
+          "before_first_s": 5.73,
+          "tool_union_s": 0.004,
+          "between_tools_s": 0.0,
+          "after_last_s": 1.658
+        },
+        "segment_missing": []
+      },
+      "start_to_completed_s": 8.865,
+      "turn_s": 7.392,
+      "first_tool_s": 7.203,
+      "turn_to_first_outer_tool_s": 3.823,
+      "tool_output_utf8_bytes": 413,
+      "exit_s": 11.874,
+      "usage": {
+        "input_tokens": 48957,
+        "cached_input_tokens": 40794,
+        "output_tokens": 125,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task": "search_absent",
+      "pair": 1,
+      "seed": 20461219,
+      "mode": "files",
+      "correct": true,
+      "flags": [],
+      "path": "files",
+      "calls": {
+        "shell": 0,
+        "files": 1,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 0.002,
+      "timing": {
+        "tools": [
+          {
+            "call": 1,
+            "tool": "files",
+            "start_s": 5.989,
+            "end_s": 5.991,
+            "outcome": "returned",
+            "shape": {
+              "operation": "grep",
+              "multi_terms": "yes",
+              "multi_paths": "no",
+              "definitions": "no",
+              "context": "symmetric",
+              "then_read": "no"
+            },
+            "duration_s": 0.002
+          }
+        ],
+        "outer": [
+          {
+            "event": "item.started",
+            "at_s": 3.296
+          },
+          {
+            "event": "item.completed",
+            "at_s": 3.367
+          },
+          {
+            "event": "item.started",
+            "at_s": 5.961
+          },
+          {
+            "event": "item.completed",
+            "at_s": 5.992
+          }
+        ],
+        "segments": {
+          "before_first_s": 5.989,
+          "tool_union_s": 0.002,
+          "between_tools_s": 0.0,
+          "after_last_s": 1.854
+        },
+        "segment_missing": []
+      },
+      "start_to_completed_s": 9.311,
+      "turn_s": 7.845,
+      "first_tool_s": 7.455,
+      "turn_to_first_outer_tool_s": 3.296,
+      "tool_output_utf8_bytes": 391,
+      "exit_s": 12.417,
+      "usage": {
+        "input_tokens": 50649,
+        "cached_input_tokens": 33092,
+        "output_tokens": 174,
+        "reasoning_output_tokens": 23
+      }
+    },
+    {
+      "task": "search_absent",
+      "pair": 2,
+      "seed": 20461220,
+      "mode": "files",
+      "correct": true,
+      "flags": [],
+      "path": "files",
+      "calls": {
+        "shell": 0,
+        "files": 1,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 0.004,
+      "timing": {
+        "tools": [
+          {
+            "call": 1,
+            "tool": "files",
+            "start_s": 6.209,
+            "end_s": 6.212,
+            "outcome": "returned",
+            "shape": {
+              "operation": "grep",
+              "multi_terms": "yes",
+              "multi_paths": "no",
+              "definitions": "no",
+              "context": "asymmetric",
+              "then_read": "no"
+            },
+            "duration_s": 0.004
+          }
+        ],
+        "outer": [
+          {
+            "event": "item.started",
+            "at_s": 3.556
+          },
+          {
+            "event": "item.completed",
+            "at_s": 3.676
+          },
+          {
+            "event": "item.started",
+            "at_s": 6.181
+          },
+          {
+            "event": "item.completed",
+            "at_s": 6.347
+          }
+        ],
+        "segments": {
+          "before_first_s": 6.209,
+          "tool_union_s": 0.004,
+          "between_tools_s": 0.0,
+          "after_last_s": 3.12
+        },
+        "segment_missing": []
+      },
+      "start_to_completed_s": 10.829,
+      "turn_s": 9.332,
+      "first_tool_s": 7.705,
+      "turn_to_first_outer_tool_s": 3.556,
+      "tool_output_utf8_bytes": 305,
+      "exit_s": 14.84,
+      "usage": {
+        "input_tokens": 52067,
+        "cached_input_tokens": 33841,
+        "output_tokens": 136,
+        "reasoning_output_tokens": 28
+      }
+    },
+    {
+      "task": "search_absent",
+      "pair": 2,
+      "seed": 20461220,
+      "mode": "baseline_files",
+      "correct": true,
+      "flags": [],
+      "path": "files",
+      "calls": {
+        "shell": 0,
+        "files": 3,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 0.006,
+      "timing": {
+        "tools": [
+          {
+            "call": 1,
+            "tool": "files",
+            "start_s": 4.746,
+            "end_s": 4.747,
+            "outcome": "returned",
+            "shape": {
+              "operation": "find",
+              "array": "no",
+              "fuzzy": "no",
+              "then_read": "no"
+            },
+            "duration_s": 0.001
+          },
+          {
+            "call": 2,
+            "tool": "files",
+            "start_s": 7.744,
+            "end_s": 7.747,
+            "outcome": "returned",
+            "shape": {
+              "operation": "grep",
+              "multi_terms": "no",
+              "multi_paths": "no",
+              "definitions": "no",
+              "context": "absent",
+              "then_read": "no"
+            },
+            "duration_s": 0.003
+          },
+          {
+            "call": 3,
+            "tool": "files",
+            "start_s": 9.207,
+            "end_s": 9.208,
+            "outcome": "returned",
+            "shape": {
+              "operation": "read",
+              "array": "yes"
+            },
+            "duration_s": 0.001
+          }
+        ],
+        "outer": [
+          {
+            "event": "item.started",
+            "at_s": 2.859
+          },
+          {
+            "event": "item.completed",
+            "at_s": 2.932
+          },
+          {
+            "event": "item.started",
+            "at_s": 4.719
+          },
+          {
+            "event": "item.completed",
+            "at_s": 4.748
+          },
+          {
+            "event": "item.started",
+            "at_s": 7.74
+          },
+          {
+            "event": "item.completed",
+            "at_s": 7.768
+          },
+          {
+            "event": "item.started",
+            "at_s": 9.203
+          },
+          {
+            "event": "item.completed",
+            "at_s": 9.236
+          }
+        ],
+        "segments": {
+          "before_first_s": 4.746,
+          "tool_union_s": 0.006,
+          "between_tools_s": 4.457,
+          "after_last_s": 0.986
+        },
+        "segment_missing": []
+      },
+      "start_to_completed_s": 11.708,
+      "turn_s": 10.195,
+      "first_tool_s": 6.258,
+      "turn_to_first_outer_tool_s": 2.859,
+      "tool_output_utf8_bytes": 460,
+      "exit_s": 14.701,
+      "usage": {
+        "input_tokens": 87255,
+        "cached_input_tokens": 69149,
+        "output_tokens": 202,
+        "reasoning_output_tokens": 15
+      }
+    }
+  ],
+  "file_identities": {
+    "files": {
+      "version": "1.11.0",
+      "sha256": "8a7c2acae8295a648e7b996b3af72a125cb1d8caf60bcb7bd587707a55d91d1f"
+    },
+    "baseline_files": {
+      "version": "1.10.2",
+      "sha256": "6f278862984ace7ed149b1422a367276143733546136a10f886f73ed55e3cd61"
+    }
+  }
+}
