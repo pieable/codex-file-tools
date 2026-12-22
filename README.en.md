@@ -1,10 +1,29 @@
 # Codex Files
 
-**Give a coding agent the parts of the files it needs in one request.**
+**Fewer one-off shell commands for Codex on Windows. Read scattered lines, get the code around a match, or count errors by service in a single request.**
 
-[Windows x64 download](https://github.com/pieable/codex-file-tools/releases/latest/download/codex-files-windows-x64.zip) · [简体中文](README.md) · [Benchmark data](benchmarks/results-1.10.2.json) · [MIT](LICENSE)
+[Windows x64 download](https://github.com/pieable/codex-file-tools/releases/latest/download/codex-files-windows-x64.zip) · [Install](#install) · [简体中文](README.md) · [Benchmarks](benchmarks/README.md) · [MIT](LICENSE)
 
-Codex Files is a local [MCP](https://modelcontextprotocol.io/) server for Windows, written in Rust. A single stdio process handles file reads, directory listings, text search and structured queries. It needs no runtime installation, shell or background index for those operations. Git summaries use your local Git executable.
+Tracking down a failed build can mean finding the newest artifact in each folder, grouping log entries, reading the relevant code and checking recent Git changes. Codex Files brings these queries together in one local [MCP](https://modelcontextprotocol.io/) server. The Rust executable reads files on demand, without a background index or a separate runtime. Git summaries use your local Git. Keep using Codex's native `apply_patch` for edits and the terminal for builds and tests.
+
+| Windows x64 release | Measured on one machine |
+| --- | ---: |
+| Executable | **3.38 MiB** |
+| Working set after five workloads, including shared pages | **7.11 MiB** |
+| Private committed memory at the same point | **1.11 MiB** |
+| From the client closing stdin to a clean exit | **7.07 ms** |
+
+Memory and exit times are medians across [21 fresh processes](benchmarks/footprint-1.10.2.json). The two memory measures overlap. These snapshots do not measure peaks. A client can keep the connection open between turns.
+
+## What changed for Codex?
+
+We ran six pairs of tasks with Codex CLI 0.179.0 and GPT-6 Luna. Both sides used automatic approval and ignored the user's configuration. One side added Files in read-only mode. The prompt and synthetic files were identical within each pair. The agent chose its own tools.
+
+**All 12 answers were correct.** Median time from CLI launch to turn completion was **13.43 s** with native tools and **10.22 s** with Files available. Both groups made eight calls in total. Shell calls fell from eight to three. The two log queries finished 6.03 s and 5.09 s sooner.
+
+![Elapsed seconds in each of six paired Codex tasks, with the tools actually used](docs/agent.svg)
+
+In two of the six runs with Files available, the agent still chose the shell. One took 1.44 s longer than its native counterpart. This small sample includes model, network and approval time. Median input tokens and cached input tokens were higher with Files available. It cannot establish cost savings. [Per-run data](benchmarks/agent-1.10.2.json) · [Trial script](benchmarks/agent.py)
 
 ## Try it in this repository
 
@@ -29,27 +48,45 @@ To see the branch, short status, staged and unstaged line counts and three recen
 | `edit` | Exact replacements with match counts and optional revision checks. Multi-file saves commit one path at a time. Check the receipt before retrying. |
 | `write` | Create a new file, or replace an existing one with its current `rev`. |
 
-For example, filter a JSONL file, count all errors by service and return just the first three matching sequence numbers with `read`.
+For the first log task above, this single `read` request counts active, high-priority records by group.
 
 ```json
-{"files":["events.jsonl"],"query":{"where":{"/event/kind":"error"},"group":"service","select":["seq"],"limit":3}}
+{"files":["events.jsonl"],"query":{"where":{"active":true,"priority":"high"},"group":"group"}}
 ```
+
+On the first [synthetic log](benchmarks/agent.py), Files scanned 330 records locally. The 100-byte response contained the three counts `15,20,13` and the total of 48 matches.
 
 Look for `next` when a response spans pages. A count marked `>=` is a lower bound. See the [full reference in Chinese](docs/guide.zh-CN.md) for paging, partial saves and an optional Codex hook for simple PowerShell reads.
 
-## Measurements
+## Reading the same four ranges
 
-![Median latency and returned text for five Windows workloads](docs/workflows.svg)
+We checked all 20 requested lines across three files. Text sizes include formatting returned to the client, before any further filtering.
 
-All three servers handled four ranges across three files in one call. Codex Files returned 1,254 bytes in 1.966 ms, FastCtx returned 1,977 in 4.005 ms, and MCP Filesystem returned 12,277 in 2.987 ms using full reads and client-side slicing. MCP Filesystem sent the least text for three short documents. Reading the three known files and filtering on the client also beat directory search on this tiny fixture.
+| Server | Strategy in this test | Read calls | UTF-8 bytes |
+| --- | --- | ---: | ---: |
+| Codex Files 1.10.2 | Batch four ranges | 1 | 1,254 |
+| MCP File Tools 0.0.11 | Register the directory once, then batch four ranges | 1 | 1,257 |
+| Agentic Filesystem MCP 1.0.3 | Read each range separately | 4 | 1,274 |
+| MCP Filesystem 2.5.0 | Batch three whole files and slice locally | 1 | 12,277 |
 
-The chart shows medians over 45 warm runs on one Windows x64 system. Timings include client-side parsing and validation. Text sizes count UTF-8 bytes returned to the client, including tool formatting. Model inference, approval and billing are outside the measurement. For the last row, the client must fetch a manifest and use its contents to make the next request. [Method, startup samples and reproduction commands](benchmarks/README.md) · [Python harness](benchmarks/benchmark.py)
+The first two returned almost identical amounts of text. MCP File Tools took one extra setup call. In a separate two-server test, MCP Filesystem returned 805 bytes for three whole documents versus 917 for Codex Files. On three known source files, fetching them with MCP Filesystem and filtering locally was faster than searching the directory with Codex Files. Client bytes alone cannot predict model tokens.
+
+[Four-server check](benchmarks/ranges-1.10.2.json) · [Five workflows, 46 warm runs](docs/workflows.svg) · [Startup and reproduction commands](benchmarks/README.md)
 
 ## Choosing a tool
 
-Use Files for repeated local queries across code, logs and Git. [MCP Filesystem](https://github.com/modelcontextprotocol/servers/tree/v2.9.0/src/filesystem) provides allowed directories, media reads and file management. [FastCtx](https://github.com/yc-duan/fastctx/tree/v0.2.6) also reads PDFs and images. For indexed fuzzy search, try [FFF](https://github.com/dmtrKovalenko/fff/tree/v0.12.1). For fine-grained command-line search, see [ripgrep](https://github.com/BurntSushi/ripgrep).
+Files fits repeated queries across code, artifacts, logs and Git on Windows. For an occasional lookup or an existing build script, the native shell may be all you need. Other projects cover different needs.
 
-You can keep using Codex's native `apply_patch` for everyday changes. Build, test and commit through the host's command tools. Files has no general-purpose shell tool.
+| If you need | Consider |
+| --- | --- |
+| Read-only code outlines and symbol search | [MCP File Tools](https://github.com/Dirard/mcp-file-tools/blob/v0.0.11/TOOLS.md) |
+| Allowed directories, media reads and file management | [MCP Filesystem](https://github.com/modelcontextprotocol/servers/tree/v2.9.0/src/filesystem), the MCP project's reference implementation |
+| Either a single root or multiple mounts | [Agentic Filesystem MCP](https://github.com/KubaZ2/agentic-filesystem-mcp/tree/1.0.3) |
+| Familiar batch reads, globbing and text replacement | [Code Tools MCP](https://github.com/BumpyClock/code-tools-mcp) |
+| Concurrency controls for reads and timeouts for searches | [K Filesystem MCP](https://github.com/3mzKK/k-filesystem-mcp) |
+| Indexed fuzzy search across a large repository | [FFF](https://github.com/dmtrKovalenko/fff) |
+| Commands and file transfers across machines | [Fastctx 1.x preview](https://github.com/yc-duan/fastctx/blob/v1.0.1-beta.35/README.md) |
+| Detailed control over command-line search | [ripgrep](https://github.com/BurntSushi/ripgrep) |
 
 ## Install
 

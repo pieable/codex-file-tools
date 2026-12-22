@@ -1,0 +1,333 @@
+{
+  "model": "gpt-6-luna",
+  "versions": {
+    "codex": "0.179.0",
+    "files": "1.10.2"
+  },
+  "results": [
+    {
+      "task": "documents",
+      "pair": 1,
+      "seed": 20261219,
+      "mode": "native",
+      "correct": true,
+      "flags": [],
+      "path": "shell",
+      "calls": {
+        "shell": 1,
+        "files": 0,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 3.781,
+      "start_to_completed_s": 12.593,
+      "turn_s": 10.031,
+      "first_tool_s": 7.475,
+      "turn_to_first_outer_tool_s": 4.825,
+      "tool_output_utf8_bytes": 42,
+      "exit_s": 16.674,
+      "usage": {
+        "input_tokens": 31759,
+        "cached_input_tokens": 15788,
+        "output_tokens": 125,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task": "documents",
+      "pair": 1,
+      "seed": 20261219,
+      "mode": "files",
+      "correct": true,
+      "flags": [],
+      "path": "shell",
+      "calls": {
+        "shell": 1,
+        "files": 0,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 4.31,
+      "start_to_completed_s": 11.435,
+      "turn_s": 10.002,
+      "first_tool_s": 5.597,
+      "turn_to_first_outer_tool_s": 4.092,
+      "tool_output_utf8_bytes": 42,
+      "exit_s": 15.267,
+      "usage": {
+        "input_tokens": 30132,
+        "cached_input_tokens": 14973,
+        "output_tokens": 127,
+        "reasoning_output_tokens": 18
+      }
+    },
+    {
+      "task": "documents",
+      "pair": 2,
+      "seed": 20261220,
+      "mode": "files",
+      "correct": true,
+      "flags": [],
+      "path": "files",
+      "calls": {
+        "shell": 0,
+        "files": 1,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 0.003,
+      "start_to_completed_s": 9.013,
+      "turn_s": 6.976,
+      "first_tool_s": 7.208,
+      "turn_to_first_outer_tool_s": 3.254,
+      "tool_output_utf8_bytes": 166,
+      "exit_s": 11.947,
+      "usage": {
+        "input_tokens": 49196,
+        "cached_input_tokens": 43805,
+        "output_tokens": 128,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task": "documents",
+      "pair": 2,
+      "seed": 20261220,
+      "mode": "native",
+      "correct": true,
+      "flags": [],
+      "path": "shell",
+      "calls": {
+        "shell": 1,
+        "files": 0,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 4.038,
+      "start_to_completed_s": 10.982,
+      "turn_s": 9.436,
+      "first_tool_s": 5.305,
+      "turn_to_first_outer_tool_s": 3.682,
+      "tool_output_utf8_bytes": 42,
+      "exit_s": 15.489,
+      "usage": {
+        "input_tokens": 31752,
+        "cached_input_tokens": 15788,
+        "output_tokens": 117,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task": "manifest",
+      "pair": 1,
+      "seed": 20361219,
+      "mode": "native",
+      "correct": true,
+      "flags": [],
+      "path": "shell",
+      "calls": {
+        "shell": 2,
+        "files": 0,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 4.251,
+      "start_to_completed_s": 14.269,
+      "turn_s": 12.877,
+      "first_tool_s": 4.641,
+      "turn_to_first_outer_tool_s": 3.174,
+      "tool_output_utf8_bytes": 249,
+      "exit_s": 17.702,
+      "usage": {
+        "input_tokens": 45481,
+        "cached_input_tokens": 30097,
+        "output_tokens": 232,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task": "manifest",
+      "pair": 1,
+      "seed": 20361219,
+      "mode": "files",
+      "correct": true,
+      "flags": [],
+      "path": "shell",
+      "calls": {
+        "shell": 2,
+        "files": 0,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 5.342,
+      "start_to_completed_s": 15.704,
+      "turn_s": 14.211,
+      "first_tool_s": 5.605,
+      "turn_to_first_outer_tool_s": 4.046,
+      "tool_output_utf8_bytes": 249,
+      "exit_s": 18.827,
+      "usage": {
+        "input_tokens": 48020,
+        "cached_input_tokens": 31805,
+        "output_tokens": 212,
+        "reasoning_output_tokens": 7
+      }
+    },
+    {
+      "task": "manifest",
+      "pair": 2,
+      "seed": 20361220,
+      "mode": "files",
+      "correct": true,
+      "flags": [],
+      "path": "files",
+      "calls": {
+        "shell": 0,
+        "files": 2,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 0.003,
+      "start_to_completed_s": 12.204,
+      "turn_s": 9.735,
+      "first_tool_s": 6.759,
+      "turn_to_first_outer_tool_s": 2.9,
+      "tool_output_utf8_bytes": 713,
+      "exit_s": 15.405,
+      "usage": {
+        "input_tokens": 68411,
+        "cached_input_tokens": 50584,
+        "output_tokens": 239,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task": "manifest",
+      "pair": 2,
+      "seed": 20361220,
+      "mode": "native",
+      "correct": true,
+      "flags": [],
+      "path": "shell",
+      "calls": {
+        "shell": 2,
+        "files": 0,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 5.666,
+      "start_to_completed_s": 16.155,
+      "turn_s": 14.609,
+      "first_tool_s": 4.853,
+      "turn_to_first_outer_tool_s": 3.239,
+      "tool_output_utf8_bytes": 249,
+      "exit_s": 19.112,
+      "usage": {
+        "input_tokens": 47963,
+        "cached_input_tokens": 40725,
+        "output_tokens": 213,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task": "logs",
+      "pair": 1,
+      "seed": 20461219,
+      "mode": "native",
+      "correct": true,
+      "flags": [],
+      "path": "shell",
+      "calls": {
+        "shell": 1,
+        "files": 0,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 2.7,
+      "start_to_completed_s": 14.307,
+      "turn_s": 12.83,
+      "first_tool_s": 7.423,
+      "turn_to_first_outer_tool_s": 5.877,
+      "tool_output_utf8_bytes": 10,
+      "exit_s": 17.36,
+      "usage": {
+        "input_tokens": 31805,
+        "cached_input_tokens": 24752,
+        "output_tokens": 165,
+        "reasoning_output_tokens": 21
+      }
+    },
+    {
+      "task": "logs",
+      "pair": 1,
+      "seed": 20461219,
+      "mode": "files",
+      "correct": true,
+      "flags": [],
+      "path": "files",
+      "calls": {
+        "shell": 0,
+        "files": 1,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 0.001,
+      "start_to_completed_s": 8.277,
+      "turn_s": 6.852,
+      "first_tool_s": 6.912,
+      "turn_to_first_outer_tool_s": 3.423,
+      "tool_output_utf8_bytes": 100,
+      "exit_s": 11.483,
+      "usage": {
+        "input_tokens": 49203,
+        "cached_input_tokens": 41384,
+        "output_tokens": 106,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task": "logs",
+      "pair": 2,
+      "seed": 20461220,
+      "mode": "files",
+      "correct": true,
+      "flags": [],
+      "path": "files",
+      "calls": {
+        "shell": 0,
+        "files": 1,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 0.001,
+      "start_to_completed_s": 7.203,
+      "turn_s": 5.825,
+      "first_tool_s": 5.981,
+      "turn_to_first_outer_tool_s": 2.936,
+      "tool_output_utf8_bytes": 100,
+      "exit_s": 10.374,
+      "usage": {
+        "input_tokens": 49197,
+        "cached_input_tokens": 32421,
+        "output_tokens": 103,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task": "logs",
+      "pair": 2,
+      "seed": 20461220,
+      "mode": "native",
+      "correct": true,
+      "flags": [],
+      "path": "shell",
+      "calls": {
+        "shell": 1,
+        "files": 0,
+        "other_mcp": 0
+      },
+      "tool_wait_s": 3.088,
+      "start_to_completed_s": 12.289,
+      "turn_s": 10.75,
+      "first_tool_s": 6.919,
+      "turn_to_first_outer_tool_s": 5.3,
+      "tool_output_utf8_bytes": 64,
+      "exit_s": 15.622,
+      "usage": {
+        "input_tokens": 31777,
+        "cached_input_tokens": 15792,
+        "output_tokens": 111,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

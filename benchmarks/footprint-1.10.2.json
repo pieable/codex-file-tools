@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "version": "1.10.2",
+  "platform": "Windows",
+  "executable_bytes": 3546112,
+  "rounds": 21,
+  "samples": [
+    {
+      "initialized": {
+        "private_bytes": 1019904,
+        "working_set_bytes": 6414336,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1167360,
+        "working_set_bytes": 7454720,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.0
+      },
+      "stdin_close_to_exit_seconds": 0.007208900002297014,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 1024000,
+        "working_set_bytes": 6414336,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1175552,
+        "working_set_bytes": 7462912,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.006820500013418496,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 991232,
+        "working_set_bytes": 6397952,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1134592,
+        "working_set_bytes": 7438336,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.006980099977226928,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 1032192,
+        "working_set_bytes": 6426624,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1200128,
+        "working_set_bytes": 7495680,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.0
+      },
+      "stdin_close_to_exit_seconds": 0.007865699997637421,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 1032192,
+        "working_set_bytes": 6418432,
+        "cpu_user_seconds": 0.03125,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1179648,
+        "working_set_bytes": 7458816,
+        "cpu_user_seconds": 0.03125,
+        "cpu_kernel_seconds": 0.0
+      },
+      "stdin_close_to_exit_seconds": 0.007447599986335263,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 991232,
+        "working_set_bytes": 6397952,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1130496,
+        "working_set_bytes": 7434240,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.0069204000174067914,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 1036288,
+        "working_set_bytes": 6434816,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1179648,
+        "working_set_bytes": 7471104,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.0
+      },
+      "stdin_close_to_exit_seconds": 0.006887499999720603,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 1024000,
+        "working_set_bytes": 6418432,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "after_five_workflows": {
+        "private_bytes": 1183744,
+        "working_set_bytes": 7475200,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.006781200005207211,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 1036288,
+        "working_set_bytes": 6430720,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "after_five_workflows": {
+        "private_bytes": 1196032,
+        "working_set_bytes": 7491584,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.03125
+      },
+      "stdin_close_to_exit_seconds": 0.006627099995967001,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 999424,
+        "working_set_bytes": 6402048,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1134592,
+        "working_set_bytes": 7434240,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.0
+      },
+      "stdin_close_to_exit_seconds": 0.007433399994624779,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 1028096,
+        "working_set_bytes": 6414336,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1175552,
+        "working_set_bytes": 7454720,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.006686200009426102,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 1032192,
+        "working_set_bytes": 6418432,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1179648,
+        "working_set_bytes": 7458816,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.007180300017353147,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 999424,
+        "working_set_bytes": 6402048,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1134592,
+        "working_set_bytes": 7434240,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.007233899988932535,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 1024000,
+        "working_set_bytes": 6414336,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1200128,
+        "working_set_bytes": 7487488,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.0
+      },
+      "stdin_close_to_exit_seconds": 0.006626699992921203,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 1024000,
+        "working_set_bytes": 6418432,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1167360,
+        "working_set_bytes": 7454720,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.0070050000213086605,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 987136,
+        "working_set_bytes": 6397952,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "after_five_workflows": {
+        "private_bytes": 1126400,
+        "working_set_bytes": 7434240,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.007648500002687797,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 991232,
+        "working_set_bytes": 6397952,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "after_five_workflows": {
+        "private_bytes": 1130496,
+        "working_set_bytes": 7434240,
+        "cpu_user_seconds": 0.03125,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.007142999995267019,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 983040,
+        "working_set_bytes": 6397952,
+        "cpu_user_seconds": 0.03125,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1118208,
+        "working_set_bytes": 7430144,
+        "cpu_user_seconds": 0.03125,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.007433299993863329,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 999424,
+        "working_set_bytes": 6402048,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1150976,
+        "working_set_bytes": 7454720,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.006691299990052357,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 1032192,
+        "working_set_bytes": 6422528,
+        "cpu_user_seconds": 0.015625,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "after_five_workflows": {
+        "private_bytes": 1175552,
+        "working_set_bytes": 7458816,
+        "cpu_user_seconds": 0.03125,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.007073499989928678,
+      "exit_code": 0
+    },
+    {
+      "initialized": {
+        "private_bytes": 1019904,
+        "working_set_bytes": 6414336,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.0
+      },
+      "after_five_workflows": {
+        "private_bytes": 1167360,
+        "working_set_bytes": 7454720,
+        "cpu_user_seconds": 0.0,
+        "cpu_kernel_seconds": 0.015625
+      },
+      "stdin_close_to_exit_seconds": 0.0071702999994158745,
+      "exit_code": 0
+    }
+  ],
+  "notes": {
+    "scope": "One fresh server process per round; no child processes or client included.",
+    "memory": "Windows PrivateUsage is private committed bytes; WorkingSetSize is resident working set, including shared pages.",
+    "cpu": "Cumulative process user and kernel CPU seconds since creation at each snapshot.",
+    "work": "Five validated synthetic workflows in one session; snapshots are point-in-time, not peaks.",
+    "exit": "Elapsed wall time from closing stdin to observed successful process exit; timeout fails the run."
+  }
+}

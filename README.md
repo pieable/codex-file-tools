@@ -1,24 +1,62 @@
 # Codex Files
 
-**让编程助手一次拿到几份文件里真正要看的内容。**
+**让 Windows 上的 Codex 少写几条临时命令。一次读几份文件的不同段落，搜到代码就带回上下文，查日志只取要用的统计。**
 
 [下载 Windows x64 版](https://github.com/pieable/codex-file-tools/releases/latest/download/codex-files-windows-x64.zip) · [安装](#安装) · [使用手册](docs/guide.zh-CN.md) · [复现实测](benchmarks/README.md) · [English](README.en.md)
 
-接手一个仓库时，你可能只想知道「这个选项在哪里实现，哪条测试覆盖它，最近有哪些提交」。通常得先搜索，再把路径和行号抄给读取工具，最后另开终端查 Git。Files 可以在一次搜索中带回命中后的代码，再用一次 Git 查询拿到分支、改动行数和最近的提交标题。
+排查一次构建失败，Codex 可能要找出每个目录的最新产物，按服务统计日志里的错误，再对照相关源码和最近的 Git 改动。每一步都能写命令解决，麻烦在于反复启动 Shell、拼路径、筛输出。
 
-Files 是为 Windows 上的 Codex 开发的本地 [MCP](https://modelcontextprotocol.io/) 服务。它用 Rust 编写，通过标准输入输出通信。读取、搜索和统计都在同一个程序里完成，无需启动 PowerShell、Python 或 Node.js。按需访问磁盘，无需预先建立索引。查 Git 时会调用本机 Git。
+Codex Files 把这些查询放进一个轻量的本地 [MCP](https://modelcontextprotocol.io/) 进程。它按需读磁盘，无需先建索引。阅读、搜索和统计直接在 Rust 程序中完成，查 Git 才调用本机 Git。日常改代码用 Codex 原生的 `apply_patch`，构建和测试继续用终端。
 
-## 先看一个例子
+| Windows x64 发行版 | 本机实测 |
+| --- | ---: |
+| 单个可执行文件，无需另装 Rust、Python 或 Node.js | **3.38 MiB** |
+| 完成五种查询后的工作集，含共享页面 | **7.11 MiB** |
+| 同一时刻的专用提交内存 | **1.11 MiB** |
+| 客户端关闭输入后，到进程正常退出 | **7.07 ms** |
 
-打开这个仓库，问助手「`max_per_file` 在源码和测试里怎么用？每个文件给我一处，带上后面的代码。」
+内存和退出时间取自 [21 次独立启动](benchmarks/README.md#一个进程占多少资源)的中位数。两种内存口径不能相加。客户端可以继续复用连接，所以助手答完一条消息时，进程可能仍在运行。
 
-一次 `grep` 就可以搜两个目录。每个文件取一处，从命中行起读四行。
+## 原生 Codex 加上 Files，能省多少时间？
+
+我们让同一个 GPT-6 Luna 做了六对任务。每对都用相同的问题和文件，先后顺序交替。原生组不加载个人工具配置，另一组只加只读 Files。两组都开自动审批，题目不指定工具。
+
+**12 次全部答对。** 从启动 Codex CLI 到答完，原生组中位数 **13.43 秒**，启用 Files 后 **10.22 秒**。两组各用了 8 次文件查询或命令。启用 Files 后，Shell 命令从 8 次降到 3 次。
+
+![六对真实 Codex 任务从启动到答完的秒数。启用 Files 的一组有两次仍选择了 Shell，其中一次比原生慢。](docs/agent.svg)
+
+差异最大的是两道日志题。对 330 条记录按条件分组计数，启用 Files 后分别少等了 **6.03 秒和 5.09 秒**。第一次按清单读文件时，两边都选了 Shell，启用 Files 的一边反而多用了 1.44 秒。
+
+这是单机小样本，包含模型生成、工具选择、审批和执行。启用 Files 的六次里，四次实际使用了它。该组输入 token 中位数更高，缓存命中也更多，无法据此推算费用。[逐次记录与复测方法](benchmarks/README.md#真实-codex-任务)
+
+<details>
+<summary>展开看看，330 条日志怎样变成三个数字</summary>
+
+第一道日志题要统计每组里处于活跃状态、优先级为高的记录。用同一份[合成样本](benchmarks/agent.py)，一次 `read` 就能查完。
+
+```json
+{"files":["events.jsonl"],"query":{"where":{"active":true,"priority":"high"},"group":"group"}}
+```
+
+本地程序读完 330 条记录，找到 48 条。返回的 100 字节文本里已经有了三个计数。模型按照题目要求答 `15,20,13` 即可。
+
+```json
+{"groups":[{"count":15,"value":"A"},{"count":20,"value":"B"},{"count":13,"value":"C"}],"matched":48}
+```
+
+</details>
+
+## 在这个仓库试一次
+
+> `max_per_file` 在源码和测试里怎么用？每个文件给我一处，带上后面的代码。再看一下当前改动和最近三次提交。
+
+第一步用 `grep` 搜两个目录。每个文件取一处，从命中行起读四行。这样可以直接看到 [测试里的断言](qa/grep.py)，省去把搜索结果里的路径和行号再抄一遍。
 
 ```json
 {"paths":["src","qa"],"pattern":"max_per_file","literal":true,"max_per_file":1,"then_read":4}
 ```
 
-下一步想知道哪些文件动过，用一次 `git` 看分支、短状态、工作区与暂存区的增删行数和最近三次提交。
+第二步用 `git` 合查分支、短状态、工作区与暂存区的增删行数和最近三次提交。查完整补丁或提交代码，仍用原生 Git。
 
 ```json
 {"status":true,"diff":"both","log":3}
@@ -31,31 +69,38 @@ Files 是为 Windows 上的 Codex 开发的本地 [MCP](https://modelcontextprot
 | [排查日志](docs/guide.zh-CN.md#查配置和统计日志) | `read.query` 对 JSON 或 JSONL 分组计数、筛选字段。可同时查几组条件，只带回少量样本。 |
 | [核对写入](docs/guide.zh-CN.md#怎样看编辑结果) | `edit` 校验原文和匹配次数，`write` 新建或按版本覆盖。跨文件逐份保存，失败时能看到哪些已完成。 |
 
-长结果按页返回。看到 `next` 可以继续取，看到 `>=` 只知道下限。需要深入检查时，按[续读说明](docs/guide.zh-CN.md#怎样控制返回量)拿下一段。
+结果太长时，`next` 给出[续读位置](docs/guide.zh-CN.md#怎样控制返回量)，`>=` 表示目前只知道计数下限。也可以把[长日志留在连接里](docs/guide.zh-CN.md#留下长日志只取错误附近的文字)，先看错误附近的几行。
 
-## 同一组任务，三种 MCP
+## 同样读四段代码
 
-从三份文件取四段代码，三方都只调了一次。Files 用了 **1.97 ms**，回传 **1,254 B**。FastCtx 用了 4.01 ms，回传 1,977 B。官方 Filesystem 合读后由客户端切片，用了 2.99 ms，回传 12,277 B。
+从三份文件取出指定的 20 行，四款工具都交付了同样的正文。下表统计这次读法的调用次数和返回给客户端的 UTF-8 文本，含文件头、行号等格式。
 
-![在同一台 Windows x64 电脑上比较 Codex Files、FastCtx 和 MCP Filesystem 完成五种任务的耗时与回传正文大小。详细数据见下方链接。](docs/workflows.svg)
+| 文件服务 | 这次怎样读 | 读取调用 | 回传文本 |
+| --- | --- | ---: | ---: |
+| Codex Files 1.10.2 | 一次提交四段 | 1 | 1,254 B |
+| MCP File Tools 0.0.11 | 登记目录后一次提交四段 | 1 | 1,257 B |
+| Agentic Filesystem MCP 1.0.3 | 每段读一次 | 4 | 1,274 B |
+| MCP Filesystem 2.5.0 | 一次合读三个文件，客户端切片 | 1 | 12,277 B |
 
-在另两项里，官方 Filesystem 有优势。合读三份短文档时它回传的文字最少。搜索只有三份已知文件的小目录时，它整读再筛也比 Files 直接搜目录更快。
+前两款的回传量几乎相同。MCP File Tools 在新连接上另有一次目录登记。另一次整读三篇短文档的两方对照中，MCP Filesystem 回传 805 字节，少于 Codex Files 的 917 字节。客户端还可以继续筛选，表中的字节数不等于模型收到的 token 数。
 
-[每项数据、冷启动和测试脚本](benchmarks/README.md) · [逐轮记录](benchmarks/results-1.10.2.json)
+[四款工具的读取方式](benchmarks/README.md#四款工具怎样取同一组行段) · [五种工作流的逐项耗时与回传量](docs/workflows.svg) · [启动成本](benchmarks/README.md#新进程第一次给出结果)
 
-图中是同一台 Windows x64 电脑上 45 轮的中位数，时间从脚本准备参数算到得到并核对答案。三个服务都已启动。字节数统计工具交给客户端的文本，包含文件头和行号。客户端还可以继续筛选，模型实际读到的 token、审批时间和费用需要另测。
+## 什么时候选别的工具
 
-## 什么时候用哪个工具
+批读和搜索在社区里已有多种实现。Files 适合在 Windows 上反复穿插**读代码、查产物、统计日志和看 Git 变动**的人。下面按各项目公开的功能说明列出选型建议。
 
-| 常做的事 | 可优先试用 |
+| 你的主要需求 | 值得先试的工具 |
 | --- | --- |
-| 在 Windows 上反复查几份文件、按目录取样、统计日志，再核对 Git | **Codex Files**。适合把这些相邻的操作交给同一个本地服务。 |
-| 限定允许访问的目录，移动文件或读媒体 | [MCP Filesystem](https://github.com/modelcontextprotocol/servers/tree/v2.9.0/src/filesystem) 提供允许目录、媒体读取和文件管理接口。 |
-| 经常读文本、PDF 和图片，或需要跨文件替换 | [FastCtx](https://github.com/yc-duan/fastctx/blob/v0.2.6/README.zh-CN.md) 可合读文本，支持 PDF、图片和替换预演。 |
-| 长时间在大型代码库里做模糊文件名检索 | [FFF](https://github.com/dmtrKovalenko/fff/tree/v0.12.1) 使用索引，按使用频率和新近程度排序，并展示 Git 状态。 |
-| 已经在终端里，需要精细控制搜索方式 | [ripgrep](https://github.com/BurntSushi/ripgrep) 的命令行选项更丰富。 |
-
-在 Codex 里，日常改代码可以继续用原生 `apply_patch`。构建、跑测试、查看完整补丁和提交用原生命令工具。Files 没有通用命令执行入口。
+| 偶尔查一下文件，随后就要构建或跑测试 | Codex 原生命令工具。已有项目脚本可以直接复用，免装服务。 |
+| 只读探索，按符号搜索或先看函数大纲 | [MCP File Tools](https://github.com/Dirard/mcp-file-tools/blob/v0.0.11/TOOLS.md) 提供大纲、按段批读和游标续取。 |
+| 配置允许目录，读媒体或管理文件 | [MCP Filesystem](https://github.com/modelcontextprotocol/servers/tree/v2.9.0/src/filesystem) 是 MCP 项目维护的文件系统参考实现。 |
+| 把几个目录分别挂载到工具中 | [Agentic Filesystem MCP](https://github.com/KubaZ2/agentic-filesystem-mcp/tree/1.0.3) 可选单个根目录或多个挂载点，两种配置互斥。 |
+| 用常见的读写、搜索和替换工具 | [Code Tools MCP](https://github.com/BumpyClock/code-tools-mcp) 提供 `read_many_files`、`glob` 和 `replace`。 |
+| 批读时控制并发，搜索时控制超时和分页 | [K Filesystem MCP](https://github.com/3mzKK/k-filesystem-mcp) 提供多范围读取和文本搜索选项。 |
+| 在大仓库反复做模糊检索或查找定义 | [FFF](https://github.com/dmtrKovalenko/fff) 用常驻索引和文件监听更新搜索结果。 |
+| 让助手跨电脑跑命令、读文档、传文件 | [Fastctx 1.x 预览版](https://github.com/yc-duan/fastctx/blob/v1.0.1-beta.35/README.zh-CN.md) 把这些工作接入 `run`。 |
+| 在终端精细控制文本搜索 | [ripgrep](https://github.com/BurntSushi/ripgrep) 提供丰富的搜索和过滤选项。 |
 
 ## 安装
 

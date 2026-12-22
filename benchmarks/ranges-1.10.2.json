@@ -1,0 +1,74 @@
+{
+  "codex": {
+    "artifact_sha256": "6f278862984ace7ed149b1422a367276143733546136a10f886f73ed55e3cd61",
+    "version_sources": {
+      "cli": {
+        "exit_code": 0,
+        "version": "1.10.2"
+      },
+      "mcp_server_name": "codex-files",
+      "mcp_server_version": "1.10.2"
+    },
+    "read_calls": 1,
+    "registration_calls": 0,
+    "verified_lines": 20,
+    "text_content_utf8_bytes": 1254,
+    "result_line_utf8_bytes": 994
+  },
+  "filesystem": {
+    "artifact_sha256": "0b75a8b03c8bb8a9c3d7991a879f2d402f63d630c80072628f91c08d8d610eab",
+    "version_sources": {
+      "package_version": "2.5.0",
+      "manifest_sha256": "a03f722d21ce1cc79b99047c73349dcf5728d5806bc84d5ca5dfc0587c0f75ea",
+      "mcp_server_name": "secure-filesystem-server",
+      "mcp_server_version": "2.5.0"
+    },
+    "read_calls": 1,
+    "registration_calls": 0,
+    "verified_lines": 20,
+    "text_content_utf8_bytes": 12277,
+    "result_line_utf8_bytes": 994
+  },
+  "dirard": {
+    "artifact_sha256": "16b40a39d3afe96a017bcf216d6981c244162547fa594fba92c450c8ddea1d64",
+    "version_sources": {
+      "cli": {
+        "exit_code": 0,
+        "version": "0.0.11"
+      },
+      "mcp_server_name": "mcp-file-tools",
+      "mcp_server_version": "0.0.11"
+    },
+    "read_calls": 1,
+    "registration_calls": 1,
+    "registration": {
+      "request_bytes": 256,
+      "response_bytes": 117,
+      "text_utf8_bytes": 9
+    },
+    "verified_lines": 20,
+    "text_content_utf8_bytes": 1257,
+    "result_line_utf8_bytes": 994
+  },
+  "kuba": {
+    "artifact_sha256": "2968dc5e964e880e2c95ffc10ae6e38558f5720253b4c41a2f8864975fa400c4",
+    "version_sources": {
+      "cli": {
+        "exit_code": 0,
+        "version": "1.0.3"
+      },
+      "mcp_server_name": "rmcp",
+      "mcp_server_version": "3.12.0"
+    },
+    "read_calls": 4,
+    "registration_calls": 0,
+    "registration": {
+      "request_bytes": 0,
+      "response_bytes": 0,
+      "text_utf8_bytes": 0
+    },
+    "verified_lines": 20,
+    "text_content_utf8_bytes": 1274,
+    "result_line_utf8_bytes": 994
+  }
+}
